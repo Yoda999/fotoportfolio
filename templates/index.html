@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$NAAM — Fotografie</title>
+<meta name="description" content="$OMSCHRIJVING">
+<meta property="og:type" content="website">
+<meta property="og:title" content="$NAAM — Fotografie">
+<meta property="og:description" content="$OMSCHRIJVING">
+<meta property="og:image" content="$OG_BEELD">
+<meta name="theme-color" content="#f3efe5">
+<link rel="stylesheet" href="assets/stijl.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2317140e'/%3E%3Ccircle cx='50' cy='50' r='21' fill='none' stroke='%23f3efe5' stroke-width='7'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="sprong" href="#inhoud">Naar de inhoud</a>
+
+<header class="kop" data-kop>
+  <a class="merk" href="index.html">$NAAM<span>.</span></a>
+  <nav class="navigatie" aria-label="Hoofdnavigatie">
+    <a href="index.html#reeksen">Reeksen</a>
+    <a href="over.html">Over</a>
+    <a href="mailto:$EMAIL">Contact</a>
+  </nav>
+</header>
+
+<main id="inhoud" class="pagina">
+  <section class="held">
+    <div class="held-tekst">
+      <p class="etiket">Documentair fotograaf · $PLAATS</p>
+      <h1>$TAGLINE</h1>
+      <p class="leidend">$INTRO</p>
+      <a class="pijl-link" href="#reeksen">Bekijk de reeksen <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="held-beeld">
+      <img src="$HERO_URL" width="$HERO_W" height="$HERO_H" alt="$HERO_ALT" fetchpriority="high" decoding="async">
+    </figure>
+  </section>
+
+  <section class="sectie" id="reeksen">
+    <div class="sectie-kop">
+      <h2>Reeksen</h2>
+      <span class="teller">$AANTAL_REEKSEN</span>
+    </div>
+    <div class="reeksen">
+$REEKSEN
+    </div>
+  </section>
+
+  <section class="over-kort" id="over">
+    <h2>Over</h2>
+    <div>
+      <p>$BIO_KORT</p>
+      <a class="tekst-link" href="over.html">Lees meer over het werk →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="voet">
+  <div class="pagina voet-binnen">
+    <span>© <span data-jaar>$JAAR</span> $NAAM</span>
+    <span class="voet-klein">Alle beelden zijn auteursrechtelijk beschermd — gebruik enkel na toestemming.</span>
+    <a href="mailto:$EMAIL">$EMAIL</a>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

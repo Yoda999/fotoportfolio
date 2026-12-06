@@ -1,0 +1,95 @@
+{
+  "site": {
+    "naam": "Jouw Naam",
+    "plaats": "België",
+    "email": "hallo@voorbeeld.be",
+    "basis_url": "",
+    "tagline": "Het gewone,\nmaar dan kloppend.",
+    "intro": "Ik fotografeer wat er al is: de keukentafel, het marktkraam, de man die wacht. Niets in scène — alleen het kader is nooit toevallig.",
+    "bio_kort": "Documentair fotograaf. Ik leg alledaagse, intieme momenten vast met warme kleur en een grafisch kader — het gewone, maar dan kloppend.",
+    "bio_lang": [
+      "Ik ben een documentair fotograaf met een grafisch oog en een familiaal hart.",
+      "Mijn onderwerp is het alledaagse: mensen in hun keuken, op een tribune, in een winkel die te mooi is om waar te zijn. Ik zet niets in scène. Wat ik zoek is het moment dat even bestaat — een lach die net komt, een hand die iets vastpakt, iemand die langsloopt op de plek waar net nog niets gebeurde.",
+      "Wat mijn werk onderscheidt is het kader. Ik fotografeer niet om iets vast te leggen, maar om iets te isoleren: het motief centraal, de rand schoon, elk element met een reden. Die combinatie — warm menselijk moment, strakke compositie — is waar mijn beelden herkenbaar worden.",
+      "Ik werk aan reeksen, niet aan losse beelden. Een album is voor mij een verhaal met een ritme, en niet elke foto hoeft daarin sterk te zijn: sommige dragen de overgang, niet de toon."
+    ],
+    "statement": [
+      "Ik geloof niet zo in het bijzondere moment. Ik geloof in het gewone dat even klopt.",
+      "Daarom fotografeer ik wat er al is: de keukentafel, het marktkraam, de man die wacht. Ik verander niets en ik wacht tot het licht en het gebaar samenvallen. Het enige wat ik markeer is het kader — want een beeld begint pas als je iets weglaat.",
+      "Mijn werk wil warm zijn zonder zoet te worden, en strak zonder koud te zijn. Die twee staan bij mij niet in spanning: de lijnen zijn er juist om de warmte een plek te geven."
+    ]
+  },
+  "hero": {
+    "album": "milaan",
+    "bestand": "IMG_8492.jpg",
+    "alt": "Mensen dansen op een plein in Milaan, omringd door toeschouwers"
+  },
+  "albums": [
+    {
+      "slug": "milaan",
+      "titel": "Milaan",
+      "plaats": "Italië",
+      "jaar": "2022",
+      "intro": "Vijf dagen lopen door een stad die zichzelf etaleert. De galleria's, de etalages, de treinen: alles is er gemaakt om gezien te worden — en net daarin zit het gewone.",
+      "bron": "/home/yoda/Documenten/Fotos/Milaan/Milaan_export",
+      "omslag": "IMG_8440.jpg",
+      "selectie": [
+        "IMG_8428.jpg",
+        "IMG_8432.jpg",
+        "IMG_8437.jpg",
+        "IMG_8440.jpg",
+        "IMG_8449.jpg",
+        "IMG_8459.jpg",
+        "IMG_8467.jpg",
+        "IMG_8473.jpg",
+        "IMG_8492.jpg",
+        "IMG_8500.jpg",
+        "IMG_8521.jpg",
+        "IMG_8578.jpg"
+      ]
+    },
+    {
+      "slug": "londen",
+      "titel": "Londen",
+      "plaats": "Verenigd Koninkrijk",
+      "jaar": "2022",
+      "intro": "Een stad die zich voortdurend aanpast aan wie haar bekijkt. Tussen de monumenten door: een meisje op een koord, een kers op een ijsje, een pancake die te mooi is om op te eten.",
+      "bron": "/home/yoda/Documenten/Fotos/Londen",
+      "omslag": "Londen_2022_ (30 van 85).jpg",
+      "selectie": [
+        "Londen_2022_ (10 van 85).jpg",
+        "Londen_2022_ (14 van 85).jpg",
+        "Londen_2022_ (22 van 85).jpg",
+        "Londen_2022_ (30 van 85).jpg",
+        "Londen_2022_ (38 van 85).jpg",
+        "Londen_2022_ (46 van 85).jpg",
+        "Londen_2022_ (54 van 85).jpg",
+        "Londen_2022_ (62 van 85).jpg",
+        "Londen_2022_ (70 van 85).jpg"
+      ]
+    },
+    {
+      "slug": "nurburg",
+      "titel": "Nürburg",
+      "plaats": "Duitsland",
+      "jaar": "2010",
+      "intro": "Eén weekend langs de Nürburgring. Tussen de motoren, de bandenstapels en de tribunes zit steeds dezelfde vraag: wat blijft er over als je de snelheid wegdenkt?",
+      "bron": "/home/yoda/Documenten/Fotos/Nurburg/Geëxporteerde DNG-bestanden",
+      "omslag": "Nurburg_-5735.jpg",
+      "selectie": [
+        "Nurburg_-5162.jpg",
+        "Nurburg_-5167.jpg",
+        "Nurburg_-5224.jpg",
+        "Nurburg_-5301.jpg",
+        "Nurburg_-5397.jpg",
+        "Nurburg_-5450.jpg",
+        "Nurburg_-5587.jpg",
+        "Nurburg_-5615.jpg",
+        "Nurburg_-5735.jpg",
+        "Nurburg_-6197.jpg",
+        "Nurburg_-6316.jpg",
+        "Nurburg_-6420.jpg"
+      ]
+    }
+  ]
+}
