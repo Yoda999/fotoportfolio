@@ -72,7 +72,7 @@ def lees_afbeelding(pad: Path) -> Image.Image:
             beeld.mode == "P" and "transparency" in beeld.info
         ):
             beeld = beeld.convert("RGBA")
-            achtergrond = Image.new("RGB", beeld.size, (243, 239, 229))
+            achtergrond = Image.new("RGB", beeld.size, (247, 247, 245))
             achtergrond.paste(beeld, mask=beeld.split()[-1])
             return achtergrond
         return beeld.convert("RGB")
@@ -297,7 +297,6 @@ def main() -> None:
     )
     home = sjablonen["index"].substitute(
         NAAM=esc(site["naam"]),
-        PLAATS=esc(site["plaats"]),
         EMAIL=esc(site["email"]),
         TAGLINE="<br>".join(esc(regel) for regel in site["tagline"].split("\n")),
         INTRO=esc(site["intro"]),
@@ -317,7 +316,6 @@ def main() -> None:
     # over
     over = sjablonen["over"].substitute(
         NAAM=esc(site["naam"]),
-        PLAATS=esc(site["plaats"]),
         EMAIL=esc(site["email"]),
         BIO_KORT=esc(site["bio_kort"]),
         BIO=paragrafen(site["bio_lang"]),

@@ -39,15 +39,14 @@ bestaande fotomappen. Dat houdt de repo klein en je archief op één plek.
 
 ## Iets aanpassen
 
-### Naam, e-mail, plaats en teksten
+### Naam, e-mail en teksten
 
 Alles staat in het `site`-blok van `albums.json`:
 
 ```json
 "site": {
-  "naam": "Jouw Naam",
-  "plaats": "België",
-  "email": "hallo@voorbeeld.be",
+  "naam": "Dominique Dysers",
+  "email": "dominique.dysers@gmail.com",
   "tagline": "Het gewone,\nmaar dan kloppend.",
   ...
 }
@@ -187,7 +186,7 @@ Zonder eigen domein blijft alles gratis.
 
 ## Nog te doen
 
-- [ ] `naam`, `email` en `plaats` invullen in `albums.json`
+- [x] `naam` en `email` ingevuld in `albums.json`
 - [ ] De selectie per reeks nakijken (nu staat er een eerste greep in)
 - [ ] Alt-teksten aanvullen
 - [ ] Repo pushen en Pages koppelen
