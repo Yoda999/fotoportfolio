@@ -399,16 +399,28 @@ main {
 }
 
 .raster {
-  columns: 3;
-  column-gap: clamp(0.75rem, 1.8vw, 1.6rem);
   padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 6vw, 6rem);
 }
 
+/* Rijen met gelijke hoogte: de breedte volgt de verhouding van elke foto,
+   zodat er niets bijgesneden wordt en de volgorde van links naar rechts leest. */
+.rij {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.75rem, 1.8vw, 1.6rem);
+  margin-bottom: clamp(0.75rem, 1.8vw, 1.6rem);
+}
+
 .foto {
-  margin: 0 0 clamp(0.75rem, 1.8vw, 1.6rem);
-  break-inside: avoid;
+  margin: 0;
+  min-width: 0;
   overflow: hidden;
   background: var(--papier-diep);
+}
+
+.vuller {
+  min-width: 0;
+  align-self: stretch;
 }
 
 .foto a {
@@ -419,6 +431,7 @@ main {
 
 .foto img {
   width: 100%;
+  height: auto;
   transition: transform 1.2s var(--ease), opacity 400ms var(--ease);
 }
 
@@ -656,10 +669,6 @@ body.geen-scroll {
 /* --- responsief ----------------------------------------------------------- */
 
 @media (max-width: 1000px) {
-  .raster {
-    columns: 2;
-  }
-
   .reeksen {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -689,8 +698,16 @@ body.geen-scroll {
 }
 
 @media (max-width: 620px) {
-  .raster {
-    columns: 1;
+  .rij {
+    display: block;
+  }
+
+  .rij .foto {
+    margin-bottom: clamp(0.75rem, 1.8vw, 1.6rem);
+  }
+
+  .vuller {
+    display: none;
   }
 
   .reeksen {

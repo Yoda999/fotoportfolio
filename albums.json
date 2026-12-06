@@ -19,76 +19,98 @@
     ]
   },
   "hero": {
-    "album": "milaan",
-    "bestand": "IMG_8492.jpg",
-    "alt": "Mensen dansen op een plein in Milaan, omringd door toeschouwers"
+    "album": "lijnen",
+    "bestand": "IMG_8428.jpg",
+    "alt": "Leeg perron in het station van Milaan, een gele lijn wijst naar de horizon"
   },
   "albums": [
     {
-      "slug": "milaan",
-      "titel": "Milaan",
-      "plaats": "Italië",
-      "jaar": "2022",
-      "intro": "Vijf dagen lopen door een stad die zichzelf etaleert. De galleria's, de etalages, de treinen: alles is er gemaakt om gezien te worden — en net daarin zit het gewone.",
-      "bron": "/home/yoda/Documenten/Fotos/Milaan/Milaan_export",
-      "omslag": "IMG_8440.jpg",
+      "slug": "lijnen",
+      "titel": "Lijnen naar buiten",
+      "jaar": "2022–2024",
+      "intro": "De stad als constructie. Gevels, perrons en lamellen die je blik naar één punt sturen — en dat punt steeds net buiten het kader leggen. Soms blijft er alleen een horizon over.",
+      "bron": "/home/yoda/Documenten/Fotos/Portfolio",
+      "omslag": "Valenicia_2024_ (10 van 37).jpg",
       "selectie": [
+        "Londen_2022_ (39 van 85).jpg",
         "IMG_8428.jpg",
-        "IMG_8432.jpg",
-        "IMG_8437.jpg",
         "IMG_8440.jpg",
-        "IMG_8449.jpg",
-        "IMG_8459.jpg",
-        "IMG_8467.jpg",
-        "IMG_8473.jpg",
-        "IMG_8492.jpg",
-        "IMG_8500.jpg",
-        "IMG_8521.jpg",
-        "IMG_8578.jpg"
-      ]
-    },
-    {
-      "slug": "londen",
-      "titel": "Londen",
-      "plaats": "Verenigd Koninkrijk",
-      "jaar": "2022",
-      "intro": "Een stad die zich voortdurend aanpast aan wie haar bekijkt. Tussen de monumenten door: een meisje op een koord, een kers op een ijsje, een pancake die te mooi is om op te eten.",
-      "bron": "/home/yoda/Documenten/Fotos/Londen",
-      "omslag": "Londen_2022_ (30 van 85).jpg",
-      "selectie": [
-        "Londen_2022_ (10 van 85).jpg",
-        "Londen_2022_ (14 van 85).jpg",
-        "Londen_2022_ (22 van 85).jpg",
-        "Londen_2022_ (30 van 85).jpg",
+        "IMG_8511.jpg",
+        "IMG_9116-2.jpg",
+        "Valenicia_2024_ (10 van 37).jpg",
+        "Valenicia_2024_ (18 van 37).jpg",
         "Londen_2022_ (38 van 85).jpg",
-        "Londen_2022_ (46 van 85).jpg",
-        "Londen_2022_ (54 van 85).jpg",
-        "Londen_2022_ (62 van 85).jpg",
-        "Londen_2022_ (70 van 85).jpg"
-      ]
+        "IMG_20230804_154726_157-2.jpg",
+        "Valenicia_2024_ (22 van 37).jpg"
+      ],
+      "beschrijvingen": {
+        "IMG_8428.jpg": "Leeg perron in het station van Milaan, een gele lijn wijst naar de horizon",
+        "Londen_2022_ (39 van 85).jpg": "Smalle straat met brandtrappen, warm licht tussen hoge gevels",
+        "IMG_8440.jpg": "Gevel met het Gucci-schild boven de daken van Milaan",
+        "IMG_9116-2.jpg": "Blik omhoog langs glazen gevels naar een strook lucht",
+        "Valenicia_2024_ (10 van 37).jpg": "Rij blauwe lamellen van een gebouw in Valencia",
+        "Valenicia_2024_ (18 van 37).jpg": "Witte geometrische gevel met scherpe schaduwlijnen",
+        "IMG_8511.jpg": "Etalage van de Apple Store in een Milanese straat",
+        "IMG_20230804_154726_157-2.jpg": "Gewelven en orgelpijpen van een kathedraal, van onderen gezien",
+        "Londen_2022_ (38 van 85).jpg": "Skyline van Londen met de Tower en de City, groen uitgeslagen",
+        "Valenicia_2024_ (22 van 37).jpg": "Strand met volleybalnetten en palen, geel en groen"
+      }
     },
     {
-      "slug": "nurburg",
-      "titel": "Nürburg",
-      "plaats": "Duitsland",
+      "slug": "licht",
+      "titel": "Licht dat blijft hangen",
+      "jaar": "2020–2023",
+      "intro": "Licht is hier geen decor maar het onderwerp: etalages, neon, een metrohalte die zichzelf verlicht. Soms is het alleen nog het laatste licht boven de stad, of twee kommen die het vensterlicht opvangen.",
+      "bron": "/home/yoda/Documenten/Fotos/Portfolio",
+      "omslag": "Londen_2022_ (68 van 85).jpg",
+      "selectie": [
+        "20230728_175431-2.jpg",
+        "IMG_8452.jpg",
+        "IMG_8621.jpg",
+        "Londen_2022_ (2 van 85).jpg",
+        "Londen_2022_ (68 van 85).jpg",
+        "Londen_2022_ (74 van 85).jpg",
+        "Parijs-38.jpg",
+        "Londen_2022_ (65 van 85).jpg",
+        "IMG_9086-3.jpg",
+        "20230818_231851.jpg"
+      ],
+      "beschrijvingen": {
+        "20230728_175431-2.jpg": "Overdekte winkelstraat met hangende lampen en uithangborden",
+        "IMG_8452.jpg": "Gouden lichtspoor dat in het donker een lus trekt",
+        "IMG_8621.jpg": "Uitgesneden letters GUESS, verlicht in het donker",
+        "Londen_2022_ (2 van 85).jpg": "Blauw verlichte gevel van een modern gebouw",
+        "Londen_2022_ (68 van 85).jpg": "Neonverlichte metrohalte met een aankomende trein",
+        "Londen_2022_ (74 van 85).jpg": "Nachtelijke straat met auto's en uitgesmeerd licht",
+        "Parijs-38.jpg": "Parijse straat bij nacht, rood licht op nat asfalt",
+        "IMG_9086-3.jpg": "Gebrandschilderd raam in een donkere kerk",
+        "20230818_231851.jpg": "Persoon in blauw licht op een dansvloer",
+        "Londen_2022_ (65 van 85).jpg": "Twee kommen in fel vensterlicht, van dichtbij"
+      }
+    },
+    {
+      "slug": "stilstand",
+      "titel": "Stilstand",
       "jaar": "2010",
-      "intro": "Eén weekend langs de Nürburgring. Tussen de motoren, de bandenstapels en de tribunes zit steeds dezelfde vraag: wat blijft er over als je de snelheid wegdenkt?",
-      "bron": "/home/yoda/Documenten/Fotos/Nurburg/Geëxporteerde DNG-bestanden",
+      "intro": "Eén weekend langs de Nürburgring. Tussen de machines zoek ik het moment waarop de beweging stopt — de tribune, de banden, de motor die wacht.",
+      "bron": "/home/yoda/Documenten/Fotos/Portfolio",
       "omslag": "Nurburg_-5735.jpg",
       "selectie": [
-        "Nurburg_-5162.jpg",
-        "Nurburg_-5167.jpg",
         "Nurburg_-5224.jpg",
-        "Nurburg_-5301.jpg",
-        "Nurburg_-5397.jpg",
-        "Nurburg_-5450.jpg",
-        "Nurburg_-5587.jpg",
-        "Nurburg_-5615.jpg",
+        "Nurburg_-5248.jpg",
+        "Nurburg_-5300.jpg",
+        "Nurburg_-5599-3.jpg",
         "Nurburg_-5735.jpg",
-        "Nurburg_-6197.jpg",
-        "Nurburg_-6316.jpg",
-        "Nurburg_-6420.jpg"
-      ]
+        "Graduation_6L (6 van 20).jpg"
+      ],
+      "beschrijvingen": {
+        "Nurburg_-5224.jpg": "Lege tribune van de Nürburgring onder een zware lucht",
+        "Nurburg_-5248.jpg": "Donkere hal met hijskraan, tegenlicht",
+        "Nurburg_-5300.jpg": "Spiegels en stuur van een motorfiets, zwart-wit",
+        "Nurburg_-5599-3.jpg": "Motorfiets die op het circuit is gevallen",
+        "Nurburg_-5735.jpg": "Stapel oude banden met rode verf",
+        "Graduation_6L (6 van 20).jpg": "Rode motorfiets geparkeerd tegen een donkere muur"
+      }
     }
   ]
 }

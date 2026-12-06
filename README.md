@@ -84,15 +84,15 @@ python3 scripts/bouw.py --force
 Het veld `omslag` verwijst naar een bestandsnaam uit die reeks:
 
 ```json
-"omslag": "IMG_8440.jpg"
+"omslag": "Valenicia_2024_ (10 van 37).jpg"
 ```
 
 ### Grote foto op de home
 
 ```json
 "hero": {
-  "album": "milaan",
-  "bestand": "IMG_8492.jpg",
+  "album": "lijnen",
+  "bestand": "IMG_8428.jpg",
   "alt": "Mensen dansen op een plein in Milaan"
 }
 ```
@@ -103,7 +103,7 @@ Standaard krijgt elke foto een algemene beschrijving. Eigen teksten:
 
 ```json
 "beschrijvingen": {
-  "IMG_8428.jpg": "Leeg perron in het station van Milaan, gele lijn naar de horizon"
+  "IMG_8428.jpg": "Leeg perron in het station van Milaan, een gele lijn wijst naar de horizon"
 }
 ```
 

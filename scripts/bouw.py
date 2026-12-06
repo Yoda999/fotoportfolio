@@ -19,6 +19,7 @@ import hashlib
 import html
 import json
 import re
+import shutil
 import sys
 import unicodedata
 from datetime import date
@@ -41,6 +42,7 @@ KWALITEIT_THUMB = 80
 KWALITEIT_VOL = 82
 HERO_MAX = 2400
 KWALITEIT_HERO = 84
+REEKS_K = 3.2
 
 
 # --- hulpjes ---------------------------------------------------------------
@@ -204,10 +206,10 @@ def verwerk_hero(hero: dict, albums: dict[str, dict]) -> dict:
 # --- HTML ------------------------------------------------------------------
 
 
-def figuur(foto: dict) -> str:
+def figuur(foto: dict, ratio: float) -> str:
     alt = esc(foto["alt"])
     return (
-        '      <figure class="foto">\n'
+        f'      <figure class="foto" style="flex:{ratio:.4f} 1 0">\n'
         f'        <a href="{esc(foto["vol"])}" data-vol="{esc(foto["vol"])}"'
         f' data-w="{foto["vol_w"]}" data-h="{foto["vol_h"]}"'
         f' data-alt="{alt}" aria-label="Vergroot: {alt}">\n'
@@ -216,6 +218,44 @@ def figuur(foto: dict) -> str:
         "        </a>\n"
         "      </figure>"
     )
+
+
+def rijen(fotos: list[dict]) -> str:
+    """Verdeelt de foto's in rijen met gelijke hoogte (justified).
+
+    Elke rij krijgt zoveel beelden tot de som van hun breedte/hoogte-verhoudingen
+    ongeveer REEKS_K haalt. Binnen een rij is de hoogte dan gelijk, zonder bij te
+    snijden. De laatste rij krijgt een onzichtbare vuller zodat de beelden niet
+    uitvergroot worden.
+    """
+    groepen: list[list[tuple[dict, float]]] = []
+    huidig: list[tuple[dict, float]] = []
+    som = 0.0
+
+    for foto in fotos:
+        ratio = foto["vol_w"] / foto["vol_h"]
+        huidig.append((foto, ratio))
+        som += ratio
+        if som >= REEKS_K:
+            groepen.append(huidig)
+            huidig, som = [], 0.0
+    if huidig:
+        groepen.append(huidig)
+
+    blokken = []
+    for nummer, groep in enumerate(groepen):
+        laatste = nummer == len(groepen) - 1
+        som = sum(r for _, r in groep)
+        vuller = ""
+        if laatste and som < REEKS_K * 0.9:
+            vuller = (
+                f'      <div class="vuller" style="flex:{REEKS_K - som:.4f} 1 0"'
+                ' aria-hidden="true"></div>\n'
+            )
+        figuren = "\n".join(figuur(f, r) for f, r in groep)
+        blokken.append(f'    <div class="rij">\n{figuren}\n{vuller}    </div>')
+
+    return "\n".join(blokken)
 
 
 def reeks_kaart(album: dict, fotos: list[dict]) -> str:
@@ -335,12 +375,29 @@ def main() -> None:
             INTRO=esc(album["intro"]),
             OMSLOG_URL=esc(omslag["vol"]),
             OG_BEELD=esc(absoluut(site, omslag["vol"])),
-            META=esc(f"{album['jaar']} · {album['plaats']} · {len(fotos)} foto's"),
-            FIGUREN="\n".join(figuur(f) for f in fotos),
+            META=esc(
+                " · ".join(
+                    filter(
+                        None,
+                        [album["jaar"], album.get("plaats"), f"{len(fotos)} foto's"],
+                    )
+                )
+            ),
+            FIGUREN=rijen(fotos),
             NAVIGATIE=reeks_nav(album_lijst, teller),
             JAAR=jaar,
         )
         (ROOT / f"reeks-{album['slug']}.html").write_text(pagina, encoding="utf-8")
+
+    # reeksen die niet meer in albums.json staan, opruimen
+    for oud in ROOT.glob("reeks-*.html"):
+        if oud.stem[len("reeks-"):] not in album_per_slug:
+            oud.unlink()
+            print(f"  · verwijderd: {oud.name}")
+    for map_pad in BEELDEN.iterdir():
+        if map_pad.is_dir() and map_pad.name not in album_per_slug:
+            shutil.rmtree(map_pad)
+            print(f"  · verwijderd: beelden/{map_pad.name}")
 
     # verslag
     totaal = sum(p.stat().st_size for p in BEELDEN.rglob("*.webp"))
