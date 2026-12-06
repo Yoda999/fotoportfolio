@@ -51,11 +51,13 @@
     pijlVolgende +
     "</button>" +
     '<figure><img alt=""><figcaption><span class="lichtbak-bijschrift"></span>' +
+    '<a class="lichtbak-gebruik" href="#">Gebruik aanvragen</a>' +
     '<span class="lichtbak-teller"></span></figcaption></figure>';
   document.body.appendChild(bak);
 
   var beeld = bak.querySelector("img");
   var bijschrift = bak.querySelector(".lichtbak-bijschrift");
+  var gebruik = bak.querySelector(".lichtbak-gebruik");
   var teller = bak.querySelector(".lichtbak-teller");
   var knopSluiten = bak.querySelector(".lichtbak-sluiten");
   var knopVorige = bak.querySelector(".lichtbak-vorige");
@@ -74,6 +76,25 @@
     beeld.width = link.getAttribute("data-w") || 1600;
     beeld.height = link.getAttribute("data-h") || 1067;
     bijschrift.textContent = alt;
+
+    var email = document.body.getAttribute("data-email") || "";
+    var reeks = link.getAttribute("data-reeks") || "";
+    if (email) {
+      var onderwerp = "Gebruik van een foto — " + reeks;
+      var tekst =
+        "Hallo,\n\nIk wil graag deze foto gebruiken:\n\n" +
+        alt + "\nReeks: " + reeks + "\n\n" +
+        "Waarvoor:\nWaar:\nHoe lang:\nCommercieel: ja/nee\n\n" +
+        "Met vriendelijke groet,";
+      gebruik.href =
+        "mailto:" + email +
+        "?subject=" + encodeURIComponent(onderwerp) +
+        "&body=" + encodeURIComponent(tekst);
+      gebruik.hidden = false;
+    } else {
+      gebruik.hidden = true;
+    }
+
     teller.textContent =
       String(huidig + 1).padStart(2, "0") + " / " + String(links.length).padStart(2, "0");
 

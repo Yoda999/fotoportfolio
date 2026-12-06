@@ -666,6 +666,57 @@ body.geen-scroll {
   overflow: hidden;
 }
 
+/* --- contact en gebruik --------------------------------------------------- */
+
+.knop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--inkt);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 200ms var(--ease), color 200ms var(--ease);
+}
+
+.knop:hover {
+  background: var(--inkt);
+  color: var(--papier);
+}
+
+.over-tekst ul {
+  margin: 0 0 1.35rem;
+  padding-left: 1.15rem;
+  max-width: 58ch;
+}
+
+.over-tekst li {
+  margin-bottom: 0.3rem;
+  line-height: 1.6;
+}
+
+.over-tekst .klein {
+  margin-top: 2rem;
+  font-size: 0.82rem;
+  color: var(--grijs);
+}
+
+.lichtbak-gebruik {
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(247, 247, 245, 0.35);
+  transition: border-color 180ms var(--ease);
+}
+
+.lichtbak-gebruik:hover {
+  border-bottom-color: rgba(247, 247, 245, 0.85);
+}
+
+.lichtbak-gebruik[hidden] {
+  display: none;
+}
+
 /* --- responsief ----------------------------------------------------------- */
 
 @media (max-width: 1000px) {

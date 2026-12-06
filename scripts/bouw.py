@@ -206,13 +206,13 @@ def verwerk_hero(hero: dict, albums: dict[str, dict]) -> dict:
 # --- HTML ------------------------------------------------------------------
 
 
-def figuur(foto: dict, ratio: float) -> str:
+def figuur(foto: dict, ratio: float, reeks: str) -> str:
     alt = esc(foto["alt"])
     return (
         f'      <figure class="foto" style="flex:{ratio:.4f} 1 0">\n'
         f'        <a href="{esc(foto["vol"])}" data-vol="{esc(foto["vol"])}"'
         f' data-w="{foto["vol_w"]}" data-h="{foto["vol_h"]}"'
-        f' data-alt="{alt}" aria-label="Vergroot: {alt}">\n'
+        f' data-alt="{alt}" data-reeks="{esc(reeks)}" aria-label="Vergroot: {alt}">\n'
         f'          <img src="{esc(foto["thumb"])}" width="{foto["thumb_w"]}"'
         f' height="{foto["thumb_h"]}" alt="{alt}" loading="lazy" decoding="async">\n'
         "        </a>\n"
@@ -220,7 +220,7 @@ def figuur(foto: dict, ratio: float) -> str:
     )
 
 
-def rijen(fotos: list[dict]) -> str:
+def rijen(fotos: list[dict], reeks: str) -> str:
     """Verdeelt de foto's in rijen met gelijke hoogte (justified).
 
     Elke rij krijgt zoveel beelden tot de som van hun breedte/hoogte-verhoudingen
@@ -252,7 +252,7 @@ def rijen(fotos: list[dict]) -> str:
                 f'      <div class="vuller" style="flex:{REEKS_K - som:.4f} 1 0"'
                 ' aria-hidden="true"></div>\n'
             )
-        figuren = "\n".join(figuur(f, r) for f, r in groep)
+        figuren = "\n".join(figuur(f, r, reeks) for f, r in groep)
         blokken.append(f'    <div class="rij">\n{figuren}\n{vuller}    </div>')
 
     return "\n".join(blokken)
@@ -328,7 +328,7 @@ def main() -> None:
     print("Pagina's schrijven…")
     sjablonen = {
         naam: Template((TEMPLATES / f"{naam}.html").read_text(encoding="utf-8"))
-        for naam in ("index", "reeks", "over")
+        for naam in ("index", "reeks", "over", "contact")
     }
 
     # home
@@ -364,6 +364,29 @@ def main() -> None:
     )
     (ROOT / "over.html").write_text(over, encoding="utf-8")
 
+    # contact
+    import urllib.parse
+
+    onderwerp = "Gebruik van een foto"
+    bericht = (
+        "Hallo,\n\n"
+        "Ik wil graag een foto gebruiken.\n\n"
+        "Reeks en foto:\n"
+        "Waarvoor:\n"
+        "Waar:\n"
+        "Hoe lang:\n"
+        "Commercieel: ja/nee\n\n"
+        "Met vriendelijke groet,\n"
+    )
+    contact = sjablonen["contact"].substitute(
+        NAAM=esc(site["naam"]),
+        EMAIL=esc(site["email"]),
+        MAILTO=f"mailto:{site['email']}?subject={urllib.parse.quote(onderwerp)}"
+        f"&body={urllib.parse.quote(bericht)}",
+        JAAR=jaar,
+    )
+    (ROOT / "contact.html").write_text(contact, encoding="utf-8")
+
     # reekspagina's
     for teller, album in enumerate(album_lijst):
         fotos = verwerkt[album["slug"]]
@@ -383,7 +406,7 @@ def main() -> None:
                     )
                 )
             ),
-            FIGUREN=rijen(fotos),
+            FIGUREN=rijen(fotos, album["titel"]),
             NAVIGATIE=reeks_nav(album_lijst, teller),
             JAAR=jaar,
         )

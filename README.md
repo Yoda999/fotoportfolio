@@ -31,7 +31,7 @@ en dat lost de standaardserver niet op.
 | `templates/` | De drie sjablonen (home, reeks, over) |
 | `assets/` | Eén stylesheet en één script, zonder externe afhankelijkheden |
 | `beelden/` | Gegenereerd: miniaturen (900 px) en grote versies (2000 px) |
-| `index.html`, `over.html`, `reeks-*.html` | Gegenereerd — niet met de hand aanpassen |
+| `index.html`, `over.html`, `contact.html`, `reeks-*.html` | Gegenereerd — niet met de hand aanpassen |
 | `_headers` | Beveiligings- en cacheheaders voor Cloudflare Pages |
 
 De foto's zelf staan **niet** in deze map: `albums.json` verwijst naar je
@@ -119,6 +119,15 @@ VOL_MAX = 2000         # breedte van de grote versie in de lichtbak
 KWALITEIT_THUMB = 80
 KWALITEIT_VOL = 82
 ```
+
+## Contact en gebruik
+
+De contactpagina legt uit wat de voorwaarden zijn om een beeld te gebruiken en
+opent een mail met een vooraf ingevuld sjabloon. In de lichtbak staat bij elke
+foto een link **Gebruik aanvragen** die de reeks en de beschrijving al invult.
+
+Er zijn bewust geen comments: dat vraagt opslag en moderatie, en levert voor
+een portfolio zelden iets op.
 
 ---
 
