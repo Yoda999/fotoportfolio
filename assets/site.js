@@ -37,6 +37,14 @@
     window.addEventListener("scroll", zetRand, { passive: true });
   }
 
+  /* --- beelden: geen opslaan-menu ---------------------------------------- */
+  document.addEventListener("contextmenu", function (e) {
+    var doel = e.target;
+    if (doel && doel.tagName === "IMG" && doel.closest(".raster, .lichtbak, .held-beeld, .reeks-beeld")) {
+      e.preventDefault();
+    }
+  });
+
   /* --- lichtbak ----------------------------------------------------------- */
   var links = Array.prototype.slice.call(
     document.querySelectorAll(".raster a[data-vol]")

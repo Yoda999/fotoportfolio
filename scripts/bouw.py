@@ -291,7 +291,7 @@ def figuur(foto: dict, ratio: float, reeks: str, alt: str) -> str:
         f' data-w="{foto["vol_w"]}" data-h="{foto["vol_h"]}"'
         f' data-alt="{alt_}" data-reeks="{esc(reeks)}" aria-label="{alt_}">\n'
         f'          <img src="{esc(foto["thumb"])}" width="{foto["thumb_w"]}"'
-        f' height="{foto["thumb_h"]}" alt="{alt_}" loading="lazy" decoding="async">\n'
+        f' height="{foto["thumb_h"]}" alt="{alt_}" loading="lazy" decoding="async" draggable="false">\n'
         "        </a>\n"
         "      </figure>"
     )
