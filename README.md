@@ -1,11 +1,11 @@
 # Fotoportfolio
 
-Een statische fotoportfolio: geen database, geen server, geen abonnement.
-Drie reeksen, een over-pagina, een lichtbak en geoptimaliseerde beelden.
+Een statische fotoportfolio in drie talen: Engels op `/`, Nederlands op `/nl/`,
+Frans op `/fr/`. Geen database, geen server, geen abonnement.
 
-- **Kosten:** €0 (gratis subdomein `*.pages.dev`; een eigen domeinnaam is optioneel).
-- **Hosting:** Cloudflare Pages, gekoppeld aan een GitHub-repo.
-- **Geen buildstap nodig:** de HTML en beelden staan klaar in de repo.
+- **Kosten:** €0 (gratis subdomein; een eigen domeinnaam is optioneel).
+- **Hosting:** Cloudflare, gekoppeld aan deze GitHub-repo.
+- **Geen buildstap nodig bij de hosting:** HTML en beelden staan klaar in de repo.
 
 ---
 
@@ -17,8 +17,8 @@ python3 scripts/server.py
 ```
 
 Open <http://127.0.0.1:8080>. Gebruik dit script in plaats van
-`python3 -m http.server`: de site linkt zonder `.html` (zoals `/reeks-milaan`),
-en dat lost de standaardserver niet op.
+`python3 -m http.server`: de site linkt zonder `.html` (zoals `/lijnen`), en dat
+lost de standaardserver niet op.
 
 ---
 
@@ -26,178 +26,107 @@ en dat lost de standaardserver niet op.
 
 | Pad | Wat |
 |---|---|
-| `albums.json` | Alle inhoud: naam, contact, teksten, reeksen, welke foto's |
-| `scripts/bouw.py` | Verkleint de foto's naar WebP en schrijft de HTML |
-| `templates/` | De drie sjablonen (home, reeks, over) |
+| `albums.json` | Structuur: welke reeksen, welke foto's, waar ze staan |
+| `teksten/en.json`, `nl.json`, `fr.json` | Alle woorden per taal |
+| `scripts/bouw.py` | Verkleint de foto's en schrijft alle pagina's |
+| `templates/` | De vier sjablonen (home, reeks, over, contact) |
 | `assets/` | Eén stylesheet en één script, zonder externe afhankelijkheden |
 | `beelden/` | Gegenereerd: miniaturen (900 px) en grote versies (2000 px) |
-| `index.html`, `over.html`, `contact.html`, `reeks-*.html` | Gegenereerd — niet met de hand aanpassen |
-| `_headers` | Beveiligings- en cacheheaders voor Cloudflare Pages |
+| `index.html`, `lijnen.html`, … | Gegenereerd — niet met de hand aanpassen |
+| `nl/`, `fr/` | Gegenereerde pagina's per taal |
+| `_headers`, `_redirects` | Cache-, beveiligings- en omleidingsregels |
 
-De foto's zelf staan **niet** in deze map: `albums.json` verwijst naar je
-bestaande fotomappen. Dat houdt de repo klein en je archief op één plek.
+De foto's staan **niet** in deze repo: `albums.json` verwijst naar je bestaande
+fotomappen. Eén keer verwerken, drie talen gebruiken dezelfde beelden.
+
+### Adressen
+
+| | Engels | Nederlands | Frans |
+|---|---|---|---|
+| Home | `/` | `/nl/` | `/fr/` |
+| Over | `/about` | `/nl/over` | `/fr/a-propos` |
+| Contact | `/contact` | `/nl/contact` | `/fr/contact` |
+| Reeks | `/lijnen` | `/nl/lijnen` | `/fr/lijnen` |
+
+De oude Nederlandse adressen (`/over`, `/reeks-lijnen`, …) verwijzen via
+`_redirects` door naar `/nl/`.
 
 ---
 
 ## Iets aanpassen
 
-### Naam, e-mail en teksten
+### Een tekst
 
-Alles staat in het `site`-blok van `albums.json`:
+Alle woorden staan in `teksten/<taal>.json`: navigatie, taglines, bio,
+contacttekst, reeksintro's en de beschrijving (alt-tekst) van elke foto.
 
-```json
-"site": {
-  "naam": "Dominique Dysers",
-  "email": "dominique.dysers@gmail.com",
-  "tagline": "Het gewone,\nmaar dan kloppend.",
-  ...
-}
-```
-
-`tagline` mag uit twee regels bestaan (`\n` = regeleinde).
-
-### Foto's toevoegen of vervangen
-
-1. Zet de geëxporteerde JPEG's in de map die bij de reeks hoort
-   (het veld `bron` in `albums.json`).
-2. Voeg de bestandsnaam toe aan `selectie`, of laat `selectie` weg om
-   álle foto's uit die map te gebruiken.
-3. Bouwen:
-
-   ```bash
-   python3 scripts/bouw.py
-   ```
-
-Het script slaat foto's die al verwerkt zijn over. Nieuwe of gewijzigde foto's
-krijgen automatisch een nieuwe bestandsnaam (een korte vingerafdruk), zodat
-bezoekers nooit een oude versie uit hun cache zien. Oude bestanden worden
-opgeruimd.
-
-Alles opnieuw verwerken (bijvoorbeeld na het aanpassen van de kwaliteit):
+Na een wijziging:
 
 ```bash
-python3 scripts/bouw.py --force
+python3 scripts/bouw.py
 ```
 
-### Omslagfoto van een reeks
+### Een foto toevoegen of vervangen
 
-Het veld `omslag` verwijst naar een bestandsnaam uit die reeks:
+1. Zet de JPEG in de map van de reeks (het veld `bron` in `albums.json`).
+2. Voeg de bestandsnaam toe aan `selectie`.
+3. Bouwen met `python3 scripts/bouw.py`.
+
+Het script slaat onveranderde foto's over. Nieuwe of gewijzigde beelden krijgen
+een vingerafdruk in de bestandsnaam, zodat niemand een oude versie uit de cache
+ziet. Oude bestanden worden opgeruimd.
+
+### De volgorde van een reeks
+
+De volgorde in `selectie` is de volgorde op de pagina. De galerij verdeelt de
+foto's in rijen met gelijke hoogte (zie `REEKS_K` bovenaan `bouw.py`).
+
+### Een nieuwe foto als opener
 
 ```json
-"omslag": "Valenicia_2024_ (10 van 37).jpg"
+"hero": { "album": "lijnen", "bestand": "IMG_8428.jpg" }
 ```
 
-### Grote foto op de home
+De alt-tekst van de opener staat per taal in `teksten/*.json` onder `hero_alt`.
 
-```json
-"hero": {
-  "album": "lijnen",
-  "bestand": "IMG_8428.jpg",
-  "alt": "Mensen dansen op een plein in Milaan"
-}
-```
+### Een taal toevoegen
 
-### Alt-teksten (aanbevolen)
-
-Standaard krijgt elke foto een algemene beschrijving. Eigen teksten:
-
-```json
-"beschrijvingen": {
-  "IMG_8428.jpg": "Leeg perron in het station van Milaan, een gele lijn wijst naar de horizon"
-}
-```
-
-Die tekst verschijnt ook in de lichtbak.
-
-### Fotokwaliteit
-
-Bovenaan `scripts/bouw.py`:
-
-```python
-THUMB_MAX = 900        # breedte van de miniaturen in het raster
-VOL_MAX = 2000         # breedte van de grote versie in de lichtbak
-KWALITEIT_THUMB = 80
-KWALITEIT_VOL = 82
-```
-
-## Contact en gebruik
-
-De contactpagina legt uit wat de voorwaarden zijn om een beeld te gebruiken en
-opent een mail met een vooraf ingevuld sjabloon. In de lichtbak staat bij elke
-foto een link **Gebruik aanvragen** die de reeks en de beschrijving al invult.
-
-Er zijn bewust geen comments: dat vraagt opslag en moderatie, en levert voor
-een portfolio zelden iets op.
+Maak `teksten/de.json`, voeg `"de"` toe aan `talen` in `albums.json`, en zet in
+`bouw.py` de `TAAL_LABEL`/`NAV_LABEL`-vermeldingen aan. De rest volgt.
 
 ---
 
 ## Publiceren
 
-### 1. Repo op GitHub
-
-Maak een lege repo aan (publiek of privé — beide werken) en push deze map:
-
 ```bash
-cd portfolio
-git init
-git add .
-git commit -m "Fotoportfolio"
-git branch -M main
-git remote add origin git@github.com:GEBRUIKER/REPO.git
-git push -u origin main
+git add -A
+git commit -m "..."
+git push
 ```
 
-### 2. Cloudflare Pages koppelen
-
-1. Dashboard → **Workers & Pages** → **Create** → **Pages** →
-   **Connect to Git**.
-2. Kies de repo. Geef Cloudflare toegang tot die repo als daarom gevraagd wordt.
-3. Bij de buildinstellingen:
-   - **Framework preset:** None
-   - **Build command:** leeg laten
-   - **Build output directory:** `/`
-4. **Save and Deploy**.
-
-Je krijgt een adres als `https://fotoportfolio.<account>.workers.dev`. Elke push naar `main`
-publiceert automatisch opnieuw.
-
-Zet daarna in `albums.json` je adres:
-
-```json
-"basis_url": "https://fotoportfolio.dominique-dysers.workers.dev"
-```
-
-Dan worden de voorbeeldafbeeldingen (`og:image`) absolute URL's, wat nodig is
-voor mooie linkpreviews op sociale media. Opnieuw bouwen en pushen.
-
-### 3. Eigen domein (optioneel, enige echte kost)
-
-**Custom domains** → **Set up a domain**. De domeinnaam zelf kost ongeveer
-€10–15 per jaar; bij Cloudflare Registrar betaal je enkel de kostprijs.
-Zonder eigen domein blijft alles gratis.
+Cloudflare bouwt en publiceert automatisch. Na ongeveer een minuut staat de
+wijziging live.
 
 ---
 
 ## Waar je op moet letten
 
-- **Metadata wordt verwijderd.** Het script schrijft nieuwe WebP-bestanden
-  zonder EXIF, dus GPS-coördinaten en cameragegevens gaan niet mee online.
-- **Originelen blijven lokaal.** Er komt nooit een volledige resolutie in de
-  repo; de grootste versie is 2000 px.
-- **Auteursrecht.** De voettekst zegt dat de beelden beschermd zijn. Wil je
-  sterker aandringen, zet dan een watermerk in je export — niet in de site.
-- **Cache.** Beelden worden een jaar gecacht, maar omdat elke wijziging een
-  nieuwe bestandsnaam krijgt, is dat veilig. HTML wordt na 10 minuten
-  ververst; na een deploy zie je de nieuwe versie dus meteen tot binnen
-  enkele minuten.
-- **Limieten.** Cloudflare Pages (gratis) staat 20.000 bestanden en 25 MB per
-  bestand toe — deze site zit daar ver onder.
+- **Metadata wordt verwijderd.** De WebP-bestanden bevatten geen EXIF, dus geen
+  GPS of cameragegevens online.
+- **Originelen blijven lokaal.** De grootste versie is 2000 px.
+- **Auteursrecht.** De voettekst zegt dat de beelden beschermd zijn; de
+  contactpagina legt uit hoe iemand toestemming vraagt.
+- **Geen comments.** Bewust: dat vraagt opslag en moderatie en levert voor een
+  portfolio zelden iets op. Contact loopt via de contactpagina.
+- **Vertalingen.** De Engelse en Franse teksten zijn een eerste versie — lees ze
+  na, vooral de Franse.
+- **Limieten.** Cloudflare staat 20.000 bestanden en 25 MB per bestand toe.
 
 ---
 
 ## Nog te doen
 
-- [x] `naam` en `email` ingevuld in `albums.json`
-- [ ] De selectie per reeks nakijken (nu staat er een eerste greep in)
-- [ ] Alt-teksten aanvullen
-- [ ] Repo pushen en Pages koppelen
+- [ ] Engelse en Franse teksten nalezen
+- [ ] Bio-alinea over lijn, licht en stilstand (optioneel)
+- [ ] Deelknop in de lichtbak (optioneel)
+- [ ] Eigen domein (optioneel)

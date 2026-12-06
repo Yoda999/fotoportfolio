@@ -1,10 +1,25 @@
 /* Fotoportfolio — kleine, afhankelijkheidsvrije scripts.
-   - plakt het jaartal in de voettekst
+   - vult het jaartal in de voettekst
    - zet een lijn onder de kop zodra je scrolt
    - lichtbak met pijltjestoetsen, swipe en focusbeheer
+   - taallabels komen uit het JSON-blok in de pagina (#ui-taal)
 */
 (function () {
   "use strict";
+
+  var ui = {};
+  var bron = document.getElementById("ui-taal");
+  if (bron) {
+    try {
+      ui = JSON.parse(bron.textContent);
+    } catch (e) {
+      ui = {};
+    }
+  }
+
+  function label(sleutel, terugval) {
+    return ui[sleutel] || terugval;
+  }
 
   /* --- jaartal ------------------------------------------------------------ */
   var jaar = String(new Date().getFullYear());
@@ -39,19 +54,27 @@
   bak.className = "lichtbak";
   bak.setAttribute("role", "dialog");
   bak.setAttribute("aria-modal", "true");
-  bak.setAttribute("aria-label", "Foto vergroten");
+  bak.setAttribute("aria-label", label("sluiten", "Foto"));
   bak.innerHTML =
-    '<button class="lichtbak-knop lichtbak-sluiten" type="button" aria-label="Sluiten">' +
+    '<button class="lichtbak-knop lichtbak-sluiten" type="button" aria-label="' +
+    label("sluiten", "Sluiten") +
+    '">' +
     kruis +
     "</button>" +
-    '<button class="lichtbak-knop lichtbak-vorige" type="button" aria-label="Vorige foto">' +
+    '<button class="lichtbak-knop lichtbak-vorige" type="button" aria-label="' +
+    label("vorige", "Vorige foto") +
+    '">' +
     pijlVorige +
     "</button>" +
-    '<button class="lichtbak-knop lichtbak-volgende" type="button" aria-label="Volgende foto">' +
+    '<button class="lichtbak-knop lichtbak-volgende" type="button" aria-label="' +
+    label("volgende", "Volgende foto") +
+    '">' +
     pijlVolgende +
     "</button>" +
     '<figure><img alt=""><figcaption><span class="lichtbak-bijschrift"></span>' +
-    '<a class="lichtbak-gebruik" href="#">Gebruik aanvragen</a>' +
+    '<a class="lichtbak-gebruik" href="#">' +
+    label("gebruik", "Gebruik aanvragen") +
+    "</a>" +
     '<span class="lichtbak-teller"></span></figcaption></figure>';
   document.body.appendChild(bak);
 
@@ -77,26 +100,29 @@
     beeld.height = link.getAttribute("data-h") || 1067;
     bijschrift.textContent = alt;
 
-    var email = document.body.getAttribute("data-email") || "";
+    var email = ui.email || "";
     var reeks = link.getAttribute("data-reeks") || "";
     if (email) {
-      var onderwerp = "Gebruik van een foto — " + reeks;
-      var tekst =
-        "Hallo,\n\nIk wil graag deze foto gebruiken:\n\n" +
-        alt + "\nReeks: " + reeks + "\n\n" +
-        "Waarvoor:\nWaar:\nHoe lang:\nCommercieel: ja/nee\n\n" +
-        "Met vriendelijke groet,";
+      var onderwerp = ui.onderwerp || "Gebruik van een foto";
+      var bericht = (ui.bericht || "")
+        .replace("{alt}", alt)
+        .replace("{reeks}", reeks);
       gebruik.href =
-        "mailto:" + email +
-        "?subject=" + encodeURIComponent(onderwerp) +
-        "&body=" + encodeURIComponent(tekst);
+        "mailto:" +
+        email +
+        "?subject=" +
+        encodeURIComponent(onderwerp) +
+        "&body=" +
+        encodeURIComponent(bericht);
       gebruik.hidden = false;
     } else {
       gebruik.hidden = true;
     }
 
     teller.textContent =
-      String(huidig + 1).padStart(2, "0") + " / " + String(links.length).padStart(2, "0");
+      String(huidig + 1).padStart(2, "0") +
+      " / " +
+      String(links.length).padStart(2, "0");
 
     // buren alvast inladen
     [huidig - 1, huidig + 1].forEach(function (n) {
@@ -158,7 +184,6 @@
       e.preventDefault();
       toon(huidig + 1);
     } else if (e.key === "Tab") {
-      // focus binnen de lichtbak houden
       var knoppen = [knopSluiten, knopVorige, knopVolgende];
       var eerste = knoppen[0];
       var laatste = knoppen[knoppen.length - 1];

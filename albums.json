@@ -3,32 +3,16 @@
     "naam": "Dominique Dysers",
     "email": "dominique.dysers@gmail.com",
     "basis_url": "https://fotoportfolio.dominique-dysers.workers.dev",
-    "tagline": "Niets in scène.\nAlles in het kader.",
-    "intro": "Ik fotografeer wat er al is: een perron, een etalage, een tribune. Wat een beeld draagt is zelden het onderwerp — het zijn het licht, de lijn, en de volgorde.",
-    "bio_kort": "Documentair fotograaf. Ik fotografeer wat er al is — en bepaal wat erin blijft: lijn, licht, stilstand.",
-    "bio_lang": [
-      "Ik ben een documentair fotograaf met een grafisch oog en een familiaal hart.",
-      "Mijn onderwerp is het alledaagse: mensen in hun keuken, op een tribune, in een winkel die te mooi is om waar te zijn. Ik zet niets in scène. Wat ik zoek is het moment dat even bestaat — een lach die net komt, een hand die iets vastpakt, iemand die langsloopt op de plek waar net nog niets gebeurde.",
-      "Wat mijn werk onderscheidt is het kader. Ik fotografeer niet om iets vast te leggen, maar om iets te isoleren: het motief centraal, de rand schoon, elk element met een reden. Die combinatie — warm menselijk moment, strakke compositie — is waar mijn beelden herkenbaar worden.",
-      "Ik werk aan reeksen, niet aan losse beelden. Een album is voor mij een verhaal met een ritme, en niet elke foto hoeft daarin sterk te zijn: sommige dragen de overgang, niet de toon."
-    ],
-    "statement": [
-      "Ik geloof niet zo in het bijzondere moment. Ik geloof in het gewone dat even klopt.",
-      "Daarom fotografeer ik wat er al is: de keukentafel, het marktkraam, de man die wacht. Ik verander niets en ik wacht tot het licht en het gebaar samenvallen. Het enige wat ik markeer is het kader — want een beeld begint pas als je iets weglaat.",
-      "Mijn werk wil warm zijn zonder zoet te worden, en strak zonder koud te zijn. Die twee staan bij mij niet in spanning: de lijnen zijn er juist om de warmte een plek te geven."
-    ]
+    "talen": ["en", "nl", "fr"]
   },
   "hero": {
     "album": "lijnen",
-    "bestand": "IMG_8428.jpg",
-    "alt": "Leeg perron in het station van Milaan, een gele lijn wijst naar de horizon"
+    "bestand": "IMG_8428.jpg"
   },
   "albums": [
     {
       "slug": "lijnen",
-      "titel": "Lijnen naar buiten",
       "jaar": "2022–2024",
-      "intro": "De stad als constructie. Gevels, perrons en lamellen die je blik naar één punt sturen — en dat punt steeds net buiten het kader leggen. Soms blijft er alleen een horizon over.",
       "bron": "/home/yoda/Documenten/Fotos/Portfolio",
       "omslag": "Valenicia_2024_ (10 van 37).jpg",
       "selectie": [
@@ -42,25 +26,11 @@
         "Londen_2022_ (38 van 85).jpg",
         "IMG_20230804_154726_157-2.jpg",
         "Valenicia_2024_ (22 van 37).jpg"
-      ],
-      "beschrijvingen": {
-        "IMG_8428.jpg": "Leeg perron in het station van Milaan, een gele lijn wijst naar de horizon",
-        "Londen_2022_ (39 van 85).jpg": "Smalle straat met brandtrappen, warm licht tussen hoge gevels",
-        "IMG_8440.jpg": "Gevel met het Gucci-schild boven de daken van Milaan",
-        "IMG_9116-2.jpg": "Blik omhoog langs glazen gevels naar een strook lucht",
-        "Valenicia_2024_ (10 van 37).jpg": "Rij blauwe lamellen van een gebouw in Valencia",
-        "Valenicia_2024_ (18 van 37).jpg": "Witte geometrische gevel met scherpe schaduwlijnen",
-        "IMG_8511.jpg": "Etalage van de Apple Store in een Milanese straat",
-        "IMG_20230804_154726_157-2.jpg": "Gewelven en orgelpijpen van een kathedraal, van onderen gezien",
-        "Londen_2022_ (38 van 85).jpg": "Skyline van Londen met de Tower en de City, groen uitgeslagen",
-        "Valenicia_2024_ (22 van 37).jpg": "Strand met volleybalnetten en palen, geel en groen"
-      }
+      ]
     },
     {
       "slug": "licht",
-      "titel": "Licht dat blijft hangen",
       "jaar": "2020–2023",
-      "intro": "Licht is hier geen decor maar het onderwerp: etalages, neon, een metrohalte die zichzelf verlicht. Soms is het alleen nog het laatste licht boven de stad, of twee kommen die het vensterlicht opvangen.",
       "bron": "/home/yoda/Documenten/Fotos/Portfolio",
       "omslag": "Londen_2022_ (68 van 85).jpg",
       "selectie": [
@@ -74,25 +44,11 @@
         "Londen_2022_ (65 van 85).jpg",
         "IMG_9086-3.jpg",
         "20230818_231851.jpg"
-      ],
-      "beschrijvingen": {
-        "20230728_175431-2.jpg": "Overdekte winkelstraat met hangende lampen en uithangborden",
-        "IMG_8452.jpg": "Gouden lichtspoor dat in het donker een lus trekt",
-        "IMG_8621.jpg": "Uitgesneden letters GUESS, verlicht in het donker",
-        "Londen_2022_ (2 van 85).jpg": "Blauw verlichte gevel van een modern gebouw",
-        "Londen_2022_ (68 van 85).jpg": "Neonverlichte metrohalte met een aankomende trein",
-        "Londen_2022_ (74 van 85).jpg": "Nachtelijke straat met auto's en uitgesmeerd licht",
-        "Parijs-38.jpg": "Parijse straat bij nacht, rood licht op nat asfalt",
-        "IMG_9086-3.jpg": "Gebrandschilderd raam in een donkere kerk",
-        "20230818_231851.jpg": "Persoon in blauw licht op een dansvloer",
-        "Londen_2022_ (65 van 85).jpg": "Twee kommen in fel vensterlicht, van dichtbij"
-      }
+      ]
     },
     {
       "slug": "stilstand",
-      "titel": "Stilstand",
       "jaar": "2010",
-      "intro": "Eén weekend langs de Nürburgring. Tussen de machines zoek ik het moment waarop de beweging stopt — de tribune, de banden, de motor die wacht.",
       "bron": "/home/yoda/Documenten/Fotos/Portfolio",
       "omslag": "Nurburg_-5735.jpg",
       "selectie": [
@@ -102,15 +58,7 @@
         "Nurburg_-5599-3.jpg",
         "Nurburg_-5735.jpg",
         "Graduation_6L (6 van 20).jpg"
-      ],
-      "beschrijvingen": {
-        "Nurburg_-5224.jpg": "Lege tribune van de Nürburgring onder een zware lucht",
-        "Nurburg_-5248.jpg": "Donkere hal met hijskraan, tegenlicht",
-        "Nurburg_-5300.jpg": "Spiegels en stuur van een motorfiets, zwart-wit",
-        "Nurburg_-5599-3.jpg": "Motorfiets die op het circuit is gevallen",
-        "Nurburg_-5735.jpg": "Stapel oude banden met rode verf",
-        "Graduation_6L (6 van 20).jpg": "Rode motorfiets geparkeerd tegen een donkere muur"
-      }
+      ]
     }
   ]
 }

@@ -1,0 +1,121 @@
+{
+  "taal": "en",
+  "html_lang": "en",
+  "og_locale": "en_GB",
+  "prefix": "",
+  "paden": {
+    "home": "/",
+    "over": "about",
+    "contact": "contact",
+    "reeks": "{slug}"
+  },
+  "beroep": "Photography",
+  "etiket": "Documentary photographer",
+  "tagline": "Nothing staged.\nEverything framed.",
+  "intro": "I photograph what is already there: a platform, a shop window, a grandstand. What carries an image is rarely its subject — it is the light, the line, and the order.",
+  "knop_reeksen": "See the series",
+  "kop_reeksen": "Series",
+  "kop_over": "About",
+  "link_over": "More about the work",
+  "nav": {
+    "reeksen": "Series",
+    "over": "About",
+    "contact": "Contact"
+  },
+  "kruimel": "Series",
+  "vorige": "Previous series",
+  "volgende": "Next series",
+  "meta_reeks": "{jaar} · {aantal} photographs",
+  "foto_alt": "Photograph {nummer} from the series {reeks}",
+  "hero_alt": "Empty platform in Milan station, a yellow line pointing to the horizon",
+  "over": {
+    "rol": "Documentary photographer.",
+    "bio": [
+      "I am a documentary photographer with a graphic eye and a familial heart.",
+      "My subject is the everyday: people in their kitchen, in a grandstand, in a shop that is too beautiful to be true. I stage nothing. What I look for is the moment that exists only briefly — a laugh about to arrive, a hand taking hold of something, someone walking past the place where nothing had happened yet.",
+      "What sets my work apart is the frame. I do not photograph to record but to isolate: the subject centred, the edge clean, every element there for a reason. That combination — a warm human moment, a precise composition — is where my images become recognisable.",
+      "I work in series, not in single images. An album is a story with a rhythm, and not every photograph has to be strong within it: some carry the transition, not the tone."
+    ],
+    "statement": [
+      "I don't really believe in the exceptional moment. I believe in the ordinary one that briefly holds.",
+      "That is why I photograph what is already there: the kitchen table, the market stall, the man waiting. I change nothing, and I wait for the light and the gesture to meet. The only thing I mark is the frame — because an image begins when you leave something out.",
+      "My work wants to be warm without becoming sweet, and precise without becoming cold. For me those two are not in tension: the lines are there to give the warmth a place to sit."
+    ]
+  },
+  "contact": {
+    "intro": "For questions about the work, or to use an image.",
+    "alineas": [
+      "This is a place to show work — not commissions, not sales.",
+      "If an image catches your eye and you would like to use it, I am happy to discuss it. Nothing is used without permission, and the terms depend on what it is for."
+    ],
+    "lijst_titel": "Send a message with:",
+    "lijst": [
+      "the series and the photograph (title or file name)",
+      "what you want to use it for: publication, website, print, exhibition",
+      "where it appears and for how long",
+      "whether the use is commercial"
+    ],
+    "na": "You will get a reply with the terms for that one image: what is allowed, where, and for how long — and what is agreed if the use is commercial.",
+    "knop": "Email with this template",
+    "klein": "All images are protected by copyright. Copying, editing or distributing them without written permission is not allowed.",
+    "mail_onderwerp": "Use of a photograph",
+    "mail_bericht": "Hello,\n\nI would like to use a photograph.\n\nSeries and photograph:\nPurpose:\nWhere:\nHow long:\nCommercial: yes/no\n\nKind regards,\n"
+  },
+  "voet_klein": "All images are protected by copyright — use only with permission.",
+  "lichtbak": {
+    "sluiten": "Close",
+    "vorige": "Previous photograph",
+    "volgende": "Next photograph",
+    "gebruik": "Request use",
+    "onderwerp": "Use of a photograph",
+    "bericht": "Hello,\n\nI would like to use this photograph:\n\n{alt}\nSeries: {reeks}\n\nPurpose:\nWhere:\nHow long:\nCommercial: yes/no\n\nKind regards,"
+  },
+  "albums": {
+    "lijnen": {
+      "titel": "Lines Outward",
+      "intro": "The city as construction. Facades, platforms and louvres that push your gaze towards a single point — and leave that point just outside the frame. Sometimes only a horizon remains.",
+      "beschrijvingen": {
+        "IMG_8428.jpg": "Empty platform in Milan station, a yellow line pointing to the horizon",
+        "Londen_2022_ (39 van 85).jpg": "Narrow street with fire escapes, warm light between tall facades",
+        "IMG_8440.jpg": "Facade with the Gucci sign above the roofs of Milan",
+        "IMG_8511.jpg": "Apple Store window in a Milan street",
+        "IMG_9116-2.jpg": "Looking up along glass facades to a strip of sky",
+        "Valenicia_2024_ (10 van 37).jpg": "A row of blue louvres on a building in Valencia",
+        "Valenicia_2024_ (18 van 37).jpg": "White geometric facade with sharp shadow lines",
+        "Londen_2022_ (38 van 85).jpg": "London skyline with the Tower and the City, washed in green",
+        "IMG_20230804_154726_157-2.jpg": "Vaults and organ pipes of a cathedral, seen from below",
+        "Valenicia_2024_ (22 van 37).jpg": "Beach with volleyball nets and poles, yellow and green"
+      }
+    },
+    "licht": {
+      "titel": "Light That Lingers",
+      "intro": "Light is not decoration here but the subject: shop windows, neon, a metro station that lights itself. Sometimes it is only the last light above the city, or two bowls catching the window.",
+      "beschrijvingen": {
+        "20230728_175431-2.jpg": "Covered shopping arcade with hanging lamps and signs",
+        "IMG_8452.jpg": "Golden trail of light looping through the dark",
+        "IMG_8621.jpg": "Cut-out letters GUESS, lit in the dark",
+        "Londen_2022_ (2 van 85).jpg": "Blue-lit facade of a modern building",
+        "Londen_2022_ (68 van 85).jpg": "Neon-lit metro platform with an arriving train",
+        "Londen_2022_ (74 van 85).jpg": "Night street with cars and smeared light",
+        "Parijs-38.jpg": "Paris street at night, red light on wet asphalt",
+        "Londen_2022_ (65 van 85).jpg": "Two bowls in bright window light, close up",
+        "IMG_9086-3.jpg": "Stained-glass window in a dark church",
+        "20230818_231851.jpg": "A figure in blue light on a dance floor"
+      }
+    },
+    "stilstand": {
+      "titel": "Standstill",
+      "intro": "One weekend along the Nürburgring. Among the machines I look for the moment when movement stops — the grandstand, the tyres, the motorcycle waiting.",
+      "beschrijvingen": {
+        "Nurburg_-5224.jpg": "Empty grandstand at the Nürburgring under a heavy sky",
+        "Nurburg_-5248.jpg": "Dark hall with a crane, backlit",
+        "Nurburg_-5300.jpg": "Mirrors and handlebar of a motorcycle, black and white",
+        "Nurburg_-5599-3.jpg": "Motorcycle that has fallen on the track",
+        "Nurburg_-5735.jpg": "Stack of old tyres with red paint",
+        "Graduation_6L (6 van 20).jpg": "Red motorcycle parked against a dark wall"
+      }
+    }
+  },
+  "bio_kort": "Documentary photographer. I photograph what is already there — and decide what stays in: line, light, stillness.",
+  "sprong": "Skip to content"
+}

@@ -91,9 +91,9 @@ button:focus-visible {
   top: 0;
   z-index: 50;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 1.5rem;
+  gap: 0.9rem 1.5rem;
   padding: 1.1rem var(--rand);
   background: color-mix(in srgb, var(--papier) 88%, transparent);
   backdrop-filter: blur(10px);
@@ -107,10 +107,36 @@ button:focus-visible {
 }
 
 .merk {
+  margin-right: auto;
   font-family: var(--serif);
   font-size: 1.15rem;
   letter-spacing: 0.01em;
   white-space: nowrap;
+}
+
+.talen {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grijs);
+}
+
+.talen a {
+  padding-block: 0.25rem;
+  border-bottom: 1px solid transparent;
+  transition: color 200ms var(--ease), border-color 200ms var(--ease);
+}
+
+.talen a:hover {
+  color: var(--inkt);
+}
+
+.talen a[aria-current="true"] {
+  color: var(--inkt);
+  border-bottom-color: var(--inkt);
 }
 
 .navigatie {
@@ -154,7 +180,7 @@ main {
 }
 
 .held-tekst {
-  max-width: 58rem;
+  max-width: 100%;
 }
 
 .etiket {
@@ -745,6 +771,21 @@ body.geen-scroll {
   .over-kort {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .merk {
+    margin-right: auto;
+  }
+
+  .navigatie {
+    order: 3;
+    width: 100%;
+  }
+
+  .talen {
+    order: 2;
   }
 }
 

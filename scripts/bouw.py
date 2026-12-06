@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Bouwt de fotoportfolio.
+"""Bouwt de fotoportfolio in het Engels, Nederlands en Frans.
 
-Leest `albums.json`, maakt van elke geselecteerde foto twee WebP-versies
-(thumbnail + groot) en schrijft de HTML-pagina's uit de sjablonen in
-`templates/`.
+- `albums.json` bevat de structuur: welke foto's, in welke reeks, en waar ze staan.
+- `teksten/<taal>.json` bevat alle woorden: navigatie, teksten, reeksen, alt-teksten.
+- De beelden worden één keer gemaakt en door alle talen gedeeld.
+
+Engels staat op `/`, Nederlands op `/nl/`, Frans op `/fr/`.
 
 Gebruik:
     python3 scripts/bouw.py            # alleen wat nieuw of gewijzigd is
-    python3 scripts/bouw.py --force    # alles opnieuw
+    python3 scripts/bouw.py --force    # alle beelden opnieuw
 
-Vereist: Python 3.9+ en Pillow (`pip install pillow`).
+Vereist: Python 3.9+ en Pillow.
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ import re
 import shutil
 import sys
 import unicodedata
+import urllib.parse
 from datetime import date
 from pathlib import Path
 from string import Template
@@ -34,6 +37,7 @@ except ImportError:  # pragma: no cover
 ROOT = Path(__file__).resolve().parent.parent
 BEELDEN = ROOT / "beelden"
 TEMPLATES = ROOT / "templates"
+TEKSTEN = ROOT / "teksten"
 CONFIG = ROOT / "albums.json"
 
 THUMB_MAX = 900
@@ -43,6 +47,13 @@ KWALITEIT_VOL = 82
 HERO_MAX = 2400
 KWALITEIT_HERO = 84
 REEKS_K = 3.2
+
+TAAL_LABEL = {"nl": "Taal", "en": "Language", "fr": "Langue"}
+NAV_LABEL = {
+    "nl": "Hoofdnavigatie",
+    "en": "Main navigation",
+    "fr": "Navigation principale",
+}
 
 
 # --- hulpjes ---------------------------------------------------------------
@@ -60,8 +71,6 @@ def slug(naam: str) -> str:
 
 
 def cache_stempel(pad: Path) -> str:
-    """Korte vingerafdruk van de bron: een gewijzigde foto krijgt een nieuwe naam,
-    zodat de browser en de CDN nooit een oude versie blijven tonen."""
     stat = pad.stat()
     ruw = f"{stat.st_mtime_ns}:{stat.st_size}".encode()
     return hashlib.sha1(ruw).hexdigest()[:8]
@@ -86,10 +95,9 @@ def verklein(beeld: Image.Image, max_zijde: int) -> Image.Image:
     return kopie
 
 
-def bewaar_webp(beeld: Image.Image, pad: Path, kwaliteit: int) -> int:
+def bewaar_webp(beeld: Image.Image, pad: Path, kwaliteit: int) -> None:
     pad.parent.mkdir(parents=True, exist_ok=True)
     beeld.save(pad, "WEBP", quality=kwaliteit, method=6)
-    return pad.stat().st_size
 
 
 def foto_bestanden(album: dict) -> list[Path]:
@@ -102,14 +110,49 @@ def foto_bestanden(album: dict) -> list[Path]:
         bestanden = [bron / naam for naam in selectie]
         ontbreekt = [str(p) for p in bestanden if not p.is_file()]
         if ontbreekt:
-            sys.exit("Deze bestanden staan in albums.json maar niet in de map:\n  "
-                     + "\n  ".join(ontbreekt))
+            sys.exit(
+                "Deze bestanden staan in albums.json maar niet in de map:\n  "
+                + "\n  ".join(ontbreekt)
+            )
         return bestanden
 
     extensies = {".jpg", ".jpeg", ".png", ".webp"}
     return sorted(
         p for p in bron.iterdir() if p.is_file() and p.suffix.lower() in extensies
     )
+
+
+# --- adressen --------------------------------------------------------------
+
+
+def url(tekst: dict, pagina: str, slug_: str | None = None) -> str:
+    prefix = tekst["prefix"]
+    if pagina == "home":
+        return f"{prefix}/" if prefix else "/"
+    pad = tekst["paden"][pagina]
+    if slug_ is not None:
+        pad = pad.format(slug=slug_)
+    return f"{prefix}/{pad}"
+
+
+def bestand(tekst: dict, pagina: str, slug_: str | None = None) -> Path:
+    map_ = ROOT / tekst["prefix"].strip("/")
+    if pagina == "home":
+        return map_ / "index.html"
+    pad = tekst["paden"][pagina]
+    if slug_ is not None:
+        pad = pad.format(slug=slug_)
+    return map_ / f"{pad}.html"
+
+
+def schrijf(pad: Path, inhoud: str) -> None:
+    pad.parent.mkdir(parents=True, exist_ok=True)
+    pad.write_text(inhoud, encoding="utf-8")
+
+
+def absoluut(site: dict, pad: str) -> str:
+    basis = str(site.get("basis_url", "")).rstrip("/")
+    return f"{basis}{pad}" if basis else pad
 
 
 # --- beeldverwerking -------------------------------------------------------
@@ -145,25 +188,19 @@ def verwerk_album(album: dict, force: bool) -> list[dict]:
         with Image.open(thumb_pad) as t:
             thumb_w, thumb_h = t.size
 
-        beschrijvingen = album.get("beschrijvingen", {})
-        alt = beschrijvingen.get(bron.name) or (
-            f"Foto {nummer} uit de reeks {album['titel']}"
-        )
-
         fotos.append(
             {
                 "bron": bron.name,
+                "nummer": nummer,
                 "thumb": thumb_pad.relative_to(ROOT).as_posix(),
                 "vol": vol_pad.relative_to(ROOT).as_posix(),
                 "thumb_w": thumb_w,
                 "thumb_h": thumb_h,
                 "vol_w": vol_w,
                 "vol_h": vol_h,
-                "alt": alt,
             }
         )
 
-    # oude, niet meer gebruikte bestanden opruimen
     for sub in ("t", "v"):
         map_pad = uit_map / sub
         if not map_pad.is_dir():
@@ -186,8 +223,7 @@ def verwerk_hero(hero: dict, albums: dict[str, dict]) -> dict:
 
     uit = BEELDEN / f"hero-{cache_stempel(bron)}.webp"
     if not uit.exists():
-        beeld = lees_afbeelding(bron)
-        bewaar_webp(verklein(beeld, HERO_MAX), uit, KWALITEIT_HERO)
+        bewaar_webp(verklein(lees_afbeelding(bron), HERO_MAX), uit, KWALITEIT_HERO)
     for oud in BEELDEN.glob("hero*.webp"):
         if oud != uit:
             oud.unlink()
@@ -195,39 +231,73 @@ def verwerk_hero(hero: dict, albums: dict[str, dict]) -> dict:
     with Image.open(uit) as b:
         breed, hoog = b.size
 
-    return {
-        "url": uit.relative_to(ROOT).as_posix(),
-        "w": breed,
-        "h": hoog,
-        "alt": hero.get("alt", ""),
-    }
+    return {"url": uit.relative_to(ROOT).as_posix(), "w": breed, "h": hoog}
 
 
-# --- HTML ------------------------------------------------------------------
+# --- HTML-blokken ----------------------------------------------------------
 
 
-def figuur(foto: dict, ratio: float, reeks: str) -> str:
-    alt = esc(foto["alt"])
+def nav_html(tekst: dict, pagina: str) -> str:
+    items = [
+        ("reeksen", url(tekst, "home") + "#reeksen", pagina in ("home", "reeks")),
+        ("over", url(tekst, "over"), pagina == "over"),
+        ("contact", url(tekst, "contact"), pagina == "contact"),
+    ]
+    regels = []
+    for sleutel, href, actief in items:
+        attr = ' aria-current="page"' if actief else ""
+        regels.append(f'    <a href="{esc(href)}"{attr}>{esc(tekst["nav"][sleutel])}</a>')
+    return "\n".join(regels)
+
+
+def taalwissel(tekst: dict, pagina: str, slug_: str | None, alle: dict) -> str:
+    delen = []
+    for code, t in alle.items():
+        href = url(t, pagina, slug_)
+        if code == tekst["taal"]:
+            delen.append(
+                f'<a href="{esc(href)}" lang="{t["html_lang"]}" hreflang="{t["html_lang"]}"'
+                f' aria-current="true">{code.upper()}</a>'
+            )
+        else:
+            delen.append(
+                f'<a href="{esc(href)}" lang="{t["html_lang"]}" hreflang="{t["html_lang"]}">'
+                f"{code.upper()}</a>"
+            )
+    label = TAAL_LABEL.get(tekst["taal"], "Taal")
+    return f'<span class="talen" aria-label="{label}">' + "".join(delen) + "</span>"
+
+
+def hreflang(site: dict, pagina: str, slug_: str | None, alle: dict) -> str:
+    regels = []
+    for code, t in alle.items():
+        regels.append(
+            f'<link rel="alternate" hreflang="{code}"'
+            f' href="{esc(absoluut(site, url(t, pagina, slug_)))}">'
+        )
+    standaard = alle["en"]
+    regels.append(
+        f'<link rel="alternate" hreflang="x-default"'
+        f' href="{esc(absoluut(site, url(standaard, pagina, slug_)))}">'
+    )
+    return "\n".join(regels)
+
+
+def figuur(foto: dict, ratio: float, reeks: str, alt: str) -> str:
+    alt_ = esc(alt)
     return (
         f'      <figure class="foto" style="flex:{ratio:.4f} 1 0">\n'
         f'        <a href="{esc(foto["vol"])}" data-vol="{esc(foto["vol"])}"'
         f' data-w="{foto["vol_w"]}" data-h="{foto["vol_h"]}"'
-        f' data-alt="{alt}" data-reeks="{esc(reeks)}" aria-label="Vergroot: {alt}">\n'
+        f' data-alt="{alt_}" data-reeks="{esc(reeks)}" aria-label="{alt_}">\n'
         f'          <img src="{esc(foto["thumb"])}" width="{foto["thumb_w"]}"'
-        f' height="{foto["thumb_h"]}" alt="{alt}" loading="lazy" decoding="async">\n'
+        f' height="{foto["thumb_h"]}" alt="{alt_}" loading="lazy" decoding="async">\n'
         "        </a>\n"
         "      </figure>"
     )
 
 
-def rijen(fotos: list[dict], reeks: str) -> str:
-    """Verdeelt de foto's in rijen met gelijke hoogte (justified).
-
-    Elke rij krijgt zoveel beelden tot de som van hun breedte/hoogte-verhoudingen
-    ongeveer REEKS_K haalt. Binnen een rij is de hoogte dan gelijk, zonder bij te
-    snijden. De laatste rij krijgt een onzichtbare vuller zodat de beelden niet
-    uitvergroot worden.
-    """
+def rijen(fotos: list[dict], reeks: str, alt_voor) -> str:
     groepen: list[list[tuple[dict, float]]] = []
     huidig: list[tuple[dict, float]] = []
     som = 0.0
@@ -252,55 +322,62 @@ def rijen(fotos: list[dict], reeks: str) -> str:
                 f'      <div class="vuller" style="flex:{REEKS_K - som:.4f} 1 0"'
                 ' aria-hidden="true"></div>\n'
             )
-        figuren = "\n".join(figuur(f, r, reeks) for f, r in groep)
+        figuren = "\n".join(figuur(f, r, reeks, alt_voor(f)) for f, r in groep)
         blokken.append(f'    <div class="rij">\n{figuren}\n{vuller}    </div>')
 
     return "\n".join(blokken)
 
 
-def reeks_kaart(album: dict, fotos: list[dict]) -> str:
-    omslag = next((f for f in fotos if f["bron"] == album.get("omslag")), fotos[0])
+def reeks_kaart(album: dict, fotos: list[dict], tekst: dict, omslag_url: str, omslag: dict) -> str:
+    albumtekst = tekst["albums"][album["slug"]]
+    alt = esc(tekst["albums"][album["slug"]]["beschrijvingen"].get(omslag["bron"], ""))
     return (
-        f'      <a class="reeks" href="reeks-{album["slug"]}">\n'
+        f'      <a class="reeks" href="{esc(url(tekst, "reeks", album["slug"]))}">\n'
         '        <figure class="reeks-beeld">\n'
-        f'          <img src="{esc(omslag["thumb"])}" width="{omslag["thumb_w"]}"'
-        f' height="{omslag["thumb_h"]}" alt="{esc(omslag["alt"])}"'
-        ' loading="lazy" decoding="async">\n'
+        f'          <img src="{esc(omslag_url)}" width="{omslag["thumb_w"]}"'
+        f' height="{omslag["thumb_h"]}" alt="{alt}" loading="lazy" decoding="async">\n'
         "        </figure>\n"
         '        <div class="reeks-tekst">\n'
-        f'          <h3>{esc(album["titel"])}</h3>\n'
-        f'          <p>{esc(album["jaar"])} · {len(fotos)} foto\'s</p>\n'
+        f'          <h3>{esc(albumtekst["titel"])}</h3>\n'
+        f'          <p>{esc(tekst["meta_reeks"].format(jaar=album["jaar"], aantal=len(fotos)))}</p>\n'
         "        </div>\n"
         "      </a>"
     )
 
 
-def reeks_nav(albums: list[dict], huidige: int) -> str:
+def reeks_nav(albums: list[dict], huidige: int, tekst: dict) -> str:
     if len(albums) < 2:
         return ""
     vorige = albums[(huidige - 1) % len(albums)]
     volgende = albums[(huidige + 1) % len(albums)]
     return (
-        f'    <a class="reeks-nav-item" href="reeks-{vorige["slug"]}">\n'
-        '      <span>Vorige reeks</span>\n'
-        f'      <strong>← {esc(vorige["titel"])}</strong>\n'
+        f'    <a class="reeks-nav-item" href="{esc(url(tekst, "reeks", vorige["slug"]))}">\n'
+        f'      <span>{esc(tekst["vorige"])}</span>\n'
+        f'      <strong>← {esc(tekst["albums"][vorige["slug"]]["titel"])}</strong>\n'
         "    </a>\n"
-        f'    <a class="reeks-nav-item reeks-nav-rechts" href="reeks-{volgende["slug"]}">\n'
-        '      <span>Volgende reeks</span>\n'
-        f'      <strong>{esc(volgende["titel"])} →</strong>\n'
+        f'    <a class="reeks-nav-item reeks-nav-rechts" href="{esc(url(tekst, "reeks", volgende["slug"]))}">\n'
+        f'      <span>{esc(tekst["volgende"])}</span>\n'
+        f'      <strong>{esc(tekst["albums"][volgende["slug"]]["titel"])} →</strong>\n'
         "    </a>"
     )
 
 
-def absoluut(site: dict, pad: str) -> str:
-    """Maakt van een relatief pad een absolute URL, voor og:image.
-    Zonder basis_url blijft het pad relatief (werkt lokaal, niet op sociale media)."""
-    basis = str(site.get("basis_url", "")).rstrip("/")
-    return f"{basis}/{pad}" if basis else pad
+def paragrafen(tekst: str, aantal: int = 6) -> str:
+    return "\n".join(f"{' ' * aantal}<p>{esc(alinea)}</p>" for alinea in tekst)
 
 
-def paragrafen(tekst: str) -> str:
-    return "\n".join(f"      <p>{esc(alinea)}</p>" for alinea in tekst)
+def ui_json(site: dict, tekst: dict) -> str:
+    data = {
+        "email": site["email"],
+        "naam": site["naam"],
+        "sluiten": tekst["lichtbak"]["sluiten"],
+        "vorige": tekst["lichtbak"]["vorige"],
+        "volgende": tekst["lichtbak"]["volgende"],
+        "gebruik": tekst["lichtbak"]["gebruik"],
+        "onderwerp": tekst["lichtbak"]["onderwerp"],
+        "bericht": tekst["lichtbak"]["bericht"],
+    }
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
 
 # --- hoofdprogramma --------------------------------------------------------
@@ -308,125 +385,195 @@ def paragrafen(tekst: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Bouwt de fotoportfolio.")
-    parser.add_argument("--force", action="store_true", help="alles opnieuw verwerken")
+    parser.add_argument("--force", action="store_true", help="alle beelden opnieuw")
     args = parser.parse_args()
 
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     site = config["site"]
-    album_lijst = config["albums"]
-    album_per_slug = {a["slug"]: a for a in album_lijst}
+    albums = config["albums"]
+    album_per_slug = {a["slug"]: a for a in albums}
+
+    teksten = {}
+    for code in site["talen"]:
+        pad = TEKSTEN / f"{code}.json"
+        teksten[code] = json.loads(pad.read_text(encoding="utf-8"))
+
     jaar = str(date.today().year)
 
     print("Foto's verwerken…")
     verwerkt: dict[str, list[dict]] = {}
-    for album in album_lijst:
-        print(f"  {album['titel']}")
+    for album in albums:
+        print(f"  {album['slug']}")
         verwerkt[album["slug"]] = verwerk_album(album, args.force)
 
     hero = verwerk_hero(config["hero"], album_per_slug)
 
-    print("Pagina's schrijven…")
     sjablonen = {
         naam: Template((TEMPLATES / f"{naam}.html").read_text(encoding="utf-8"))
         for naam in ("index", "reeks", "over", "contact")
     }
 
-    # home
-    kaarten = "\n".join(
-        reeks_kaart(album, verwerkt[album["slug"]]) for album in album_lijst
-    )
-    home = sjablonen["index"].substitute(
-        NAAM=esc(site["naam"]),
-        EMAIL=esc(site["email"]),
-        TAGLINE="<br>".join(esc(regel) for regel in site["tagline"].split("\n")),
-        INTRO=esc(site["intro"]),
-        BIO_KORT=esc(site["bio_kort"]),
-        OMSCHRIJVING=esc(site["bio_kort"]),
-        HERO_URL=esc(hero["url"]),
-        OG_BEELD=esc(absoluut(site, hero["url"])),
-        HERO_W=hero["w"],
-        HERO_H=hero["h"],
-        HERO_ALT=esc(hero["alt"]),
-        AANTAL_REEKSEN=str(len(album_lijst)).zfill(2),
-        REEKSEN=kaarten,
-        JAAR=jaar,
-    )
-    (ROOT / "index.html").write_text(home, encoding="utf-8")
+    print("Pagina's schrijven…")
+    verwacht: dict[Path, set[str]] = {}
 
-    # over
-    over = sjablonen["over"].substitute(
-        NAAM=esc(site["naam"]),
-        EMAIL=esc(site["email"]),
-        BIO_KORT=esc(site["bio_kort"]),
-        BIO=paragrafen(site["bio_lang"]),
-        STATEMENT=paragrafen(site["statement"]),
-        JAAR=jaar,
-    )
-    (ROOT / "over.html").write_text(over, encoding="utf-8")
+    for code, tekst in teksten.items():
+        print(f"  {code}")
 
-    # contact
-    import urllib.parse
+        gemeen = {
+            "HTML_LANG": tekst["html_lang"],
+            "SPRONG": esc(tekst["sprong"]),
+            "HOME_URL": esc(url(tekst, "home")),
+            "NAV_LABEL": NAV_LABEL.get(code, "Navigatie"),
+            "NAAM": esc(site["naam"]),
+            "EMAIL": esc(site["email"]),
+            "JAAR": jaar,
+            "OG_LOCALE": tekst["og_locale"],
+            "UI_JSON": ui_json(site, tekst),
+            "VOET_KLEIN": esc(tekst["voet_klein"]),
+        }
 
-    onderwerp = "Gebruik van een foto"
-    bericht = (
-        "Hallo,\n\n"
-        "Ik wil graag een foto gebruiken.\n\n"
-        "Reeks en foto:\n"
-        "Waarvoor:\n"
-        "Waar:\n"
-        "Hoe lang:\n"
-        "Commercieel: ja/nee\n\n"
-        "Met vriendelijke groet,\n"
-    )
-    contact = sjablonen["contact"].substitute(
-        NAAM=esc(site["naam"]),
-        EMAIL=esc(site["email"]),
-        MAILTO=f"mailto:{site['email']}?subject={urllib.parse.quote(onderwerp)}"
-        f"&body={urllib.parse.quote(bericht)}",
-        JAAR=jaar,
-    )
-    (ROOT / "contact.html").write_text(contact, encoding="utf-8")
+        # home
+        kaarten = []
+        for album in albums:
+            fotos = verwerkt[album["slug"]]
+            omslag = next(
+                (f for f in fotos if f["bron"] == album.get("omslag")), fotos[0]
+            )
+            kaarten.append(
+                reeks_kaart(album, fotos, tekst, omslag["thumb"], omslag)
+            )
 
-    # reekspagina's
-    for teller, album in enumerate(album_lijst):
-        fotos = verwerkt[album["slug"]]
-        omslag = next((f for f in fotos if f["bron"] == album.get("omslag")), fotos[0])
-        pagina = sjablonen["reeks"].substitute(
-            NAAM=esc(site["naam"]),
-            EMAIL=esc(site["email"]),
-            TITEL=esc(album["titel"]),
-            INTRO=esc(album["intro"]),
-            OMSLOG_URL=esc(omslag["vol"]),
-            OG_BEELD=esc(absoluut(site, omslag["vol"])),
-            META=esc(
-                " · ".join(
-                    filter(
-                        None,
-                        [album["jaar"], album.get("plaats"), f"{len(fotos)} foto's"],
-                    )
-                )
-            ),
-            FIGUREN=rijen(fotos, album["titel"]),
-            NAVIGATIE=reeks_nav(album_lijst, teller),
-            JAAR=jaar,
+        home = sjablonen["index"].substitute(
+            **gemeen,
+            TITEL=esc(f"{site['naam']} — {tekst['beroep']}"),
+            OMSCHRIJVING=esc(tekst["intro"]),
+            CANONICAL=esc(absoluut(site, url(tekst, "home"))),
+            HREFLANG=hreflang(site, "home", None, teksten),
+            OG_BEELD=esc(absoluut(site, "/" + hero["url"])),
+            ETIKET=esc(tekst["etiket"]),
+            TAGLINE="<br>".join(esc(regel) for regel in tekst["tagline"].split("\n")),
+            INTRO=esc(tekst["intro"]),
+            KNOP_REEKSEN=esc(tekst["knop_reeksen"]),
+            HERO_URL="/" + hero["url"],
+            HERO_W=hero["w"],
+            HERO_H=hero["h"],
+            HERO_ALT=esc(tekst["hero_alt"]),
+            KOP_REEKSEN=esc(tekst["kop_reeksen"]),
+            AANTAL_REEKSEN=str(len(albums)).zfill(2),
+            REEKSEN="\n".join(kaarten),
+            KOP_OVER=esc(tekst["kop_over"]),
+            BIO_KORT=esc(tekst["bio_kort"]),
+            LINK_OVER=esc(tekst["link_over"]),
+            OVER_URL=esc(url(tekst, "over")),
+            NAV=nav_html(tekst, "home"),
+            TAALWISSEL=taalwissel(tekst, "home", None, teksten),
         )
-        (ROOT / f"reeks-{album['slug']}.html").write_text(pagina, encoding="utf-8")
+        p = bestand(tekst, "home")
+        schrijf(p, home)
+        verwacht.setdefault(p.parent, set()).add(p.name)
 
-    # reeksen die niet meer in albums.json staan, opruimen
-    for oud in ROOT.glob("reeks-*.html"):
-        if oud.stem[len("reeks-"):] not in album_per_slug:
-            oud.unlink()
-            print(f"  · verwijderd: {oud.name}")
+        # over
+        over = sjablonen["over"].substitute(
+            **gemeen,
+            NAV=nav_html(tekst, "over"),
+            TAALWISSEL=taalwissel(tekst, "over", None, teksten),
+            TITEL=esc(f"{tekst['kop_over']} — {site['naam']}"),
+            OMSCHRIJVING=esc(tekst["over"]["bio"][0]),
+            CANONICAL=esc(absoluut(site, url(tekst, "over"))),
+            HREFLANG=hreflang(site, "over", None, teksten),
+            KOP_OVER=esc(tekst["kop_over"]),
+            ROL=esc(tekst["over"]["rol"]),
+            BIO=paragrafen(tekst["over"]["bio"]),
+            STATEMENT=paragrafen(tekst["over"]["statement"]),
+        )
+        p = bestand(tekst, "over")
+        schrijf(p, over)
+        verwacht.setdefault(p.parent, set()).add(p.name)
+
+        # contact
+        contact_tekst = tekst["contact"]
+        mailto = (
+            f"mailto:{site['email']}"
+            f"?subject={urllib.parse.quote(contact_tekst['mail_onderwerp'])}"
+            f"&body={urllib.parse.quote(contact_tekst['mail_bericht'])}"
+        )
+        contact = sjablonen["contact"].substitute(
+            **gemeen,
+            NAV=nav_html(tekst, "contact"),
+            TAALWISSEL=taalwissel(tekst, "contact", None, teksten),
+            TITEL=esc(f"{tekst['nav']['contact']} — {site['naam']}"),
+            OMSCHRIJVING=esc(contact_tekst["alineas"][0]),
+            CANONICAL=esc(absoluut(site, url(tekst, "contact"))),
+            HREFLANG=hreflang(site, "contact", None, teksten),
+            KOP_CONTACT=esc(tekst["nav"]["contact"]),
+            CONTACT_INTRO=esc(contact_tekst["intro"]),
+            CONTACT_ALINEAS=paragrafen(contact_tekst["alineas"]),
+            CONTACT_LIJST_TITEL=esc(contact_tekst["lijst_titel"]),
+            CONTACT_LIJST="\n".join(
+                f"        <li>{esc(item)}</li>" for item in contact_tekst["lijst"]
+            ),
+            CONTACT_NA=esc(contact_tekst["na"]),
+            CONTACT_KNOP=esc(contact_tekst["knop"]),
+            CONTACT_KLEIN=esc(contact_tekst["klein"]),
+            MAILTO=esc(mailto),
+        )
+        p = bestand(tekst, "contact")
+        schrijf(p, contact)
+        verwacht.setdefault(p.parent, set()).add(p.name)
+
+        # reeksen
+        for teller, album in enumerate(albums):
+            fotos = verwerkt[album["slug"]]
+            albumtekst = tekst["albums"][album["slug"]]
+
+            def alt_voor(foto, albumtekst=albumtekst):
+                eigen = albumtekst["beschrijvingen"].get(foto["bron"])
+                if eigen:
+                    return eigen
+                return tekst["foto_alt"].format(
+                    nummer=foto["nummer"], reeks=albumtekst["titel"]
+                )
+
+            omslag = next(
+                (f for f in fotos if f["bron"] == album.get("omslag")), fotos[0]
+            )
+            pagina = sjablonen["reeks"].substitute(
+                **gemeen,
+                NAV=nav_html(tekst, "reeks"),
+                TAALWISSEL=taalwissel(tekst, "reeks", album["slug"], teksten),
+                TITEL=esc(f"{albumtekst['titel']} — {site['naam']}"),
+                OMSCHRIJVING=esc(albumtekst["intro"]),
+                CANONICAL=esc(absoluut(site, url(tekst, "reeks", album["slug"]))),
+                HREFLANG=hreflang(site, "reeks", album["slug"], teksten),
+                OG_BEELD=esc(absoluut(site, "/" + omslag["vol"])),
+                KRUIMEL=esc(tekst["kruimel"]),
+                REEKS_TITEL=esc(albumtekst["titel"]),
+                INTRO=esc(albumtekst["intro"]),
+                META=esc(
+                    tekst["meta_reeks"].format(jaar=album["jaar"], aantal=len(fotos))
+                ),
+                FIGUREN=rijen(fotos, albumtekst["titel"], alt_voor),
+                NAVIGATIE=reeks_nav(albums, teller, tekst),
+            )
+            p = bestand(tekst, "reeks", album["slug"])
+            schrijf(p, pagina)
+            verwacht.setdefault(p.parent, set()).add(p.name)
+
+    # opruimen: pagina's en beeldmappen die niet meer bestaan
+    for map_pad, namen in verwacht.items():
+        for bestaand in map_pad.glob("*.html"):
+            if bestaand.name not in namen:
+                bestaand.unlink()
+                print(f"  · verwijderd: {bestaand.relative_to(ROOT)}")
     for map_pad in BEELDEN.iterdir():
         if map_pad.is_dir() and map_pad.name not in album_per_slug:
             shutil.rmtree(map_pad)
             print(f"  · verwijderd: beelden/{map_pad.name}")
 
-    # verslag
     totaal = sum(p.stat().st_size for p in BEELDEN.rglob("*.webp"))
     print(
         f"Klaar: {sum(len(v) for v in verwerkt.values())} foto's, "
-        f"{totaal / 1_048_576:.1f} MB aan beelden."
+        f"{len(teksten)} talen, {totaal / 1_048_576:.1f} MB aan beelden."
     )
     print("Lokaal bekijken:  python3 scripts/server.py  →  http://127.0.0.1:8080")
 

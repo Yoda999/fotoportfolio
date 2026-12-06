@@ -1,0 +1,9 @@
+# Oude Nederlandse adressen → de nieuwe Nederlandse pagina's
+/over               /nl/over           301
+/over.html          /nl/over           301
+/reeks-lijnen       /nl/lijnen         301
+/reeks-lijnen.html  /nl/lijnen         301
+/reeks-licht        /nl/licht          301
+/reeks-licht.html   /nl/licht          301
+/reeks-stilstand    /nl/stilstand      301
+/reeks-stilstand.html /nl/stilstand    301

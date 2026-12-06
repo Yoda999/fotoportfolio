@@ -1,0 +1,121 @@
+{
+  "taal": "fr",
+  "html_lang": "fr",
+  "og_locale": "fr_BE",
+  "prefix": "/fr",
+  "paden": {
+    "home": "/",
+    "over": "a-propos",
+    "contact": "contact",
+    "reeks": "{slug}"
+  },
+  "beroep": "Photographie",
+  "etiket": "Photographe documentaire",
+  "tagline": "Rien n'est mis en scène.\nTout est dans le cadre.",
+  "intro": "Je photographie ce qui est déjà là : un quai, une vitrine, une tribune. Ce qui porte une image est rarement le sujet — c'est la lumière, la ligne et l'ordre.",
+  "knop_reeksen": "Voir les séries",
+  "kop_reeksen": "Séries",
+  "kop_over": "À propos",
+  "link_over": "En savoir plus sur le travail",
+  "nav": {
+    "reeksen": "Séries",
+    "over": "À propos",
+    "contact": "Contact"
+  },
+  "kruimel": "Séries",
+  "vorige": "Série précédente",
+  "volgende": "Série suivante",
+  "meta_reeks": "{jaar} · {aantal} photographies",
+  "foto_alt": "Photographie {nummer} de la série {reeks}",
+  "hero_alt": "Quai vide dans la gare de Milan, une ligne jaune vers l'horizon",
+  "over": {
+    "rol": "Photographe documentaire.",
+    "bio": [
+      "Je suis un photographe documentaire avec un œil graphique et un cœur familial.",
+      "Mon sujet, c'est le quotidien : des gens dans leur cuisine, dans une tribune, dans une boutique trop belle pour être vraie. Je ne mets rien en scène. Ce que je cherche, c'est le moment qui n'existe qu'un instant — un rire qui arrive, une main qui saisit quelque chose, quelqu'un qui passe là où rien ne s'était encore passé.",
+      "Ce qui distingue mon travail, c'est le cadre. Je ne photographie pas pour retenir mais pour isoler : le sujet centré, le bord net, chaque élément ayant sa raison. Cette combinaison — un moment humain chaleureux, une composition précise — c'est là que mes images deviennent reconnaissables.",
+      "Je travaille par séries, pas par images isolées. Un album est pour moi une histoire avec un rythme, et chaque photo n'a pas besoin d'y être forte : certaines portent la transition, pas le ton."
+    ],
+    "statement": [
+      "Je ne crois pas vraiment au moment exceptionnel. Je crois au quotidien qui, un instant, tient.",
+      "C'est pourquoi je photographie ce qui est déjà là : la table de cuisine, l'étal du marché, l'homme qui attend. Je ne change rien et j'attends que la lumière et le geste se rencontrent. La seule chose que je marque, c'est le cadre — car une image commence quand on laisse quelque chose dehors.",
+      "Mon travail veut être chaleureux sans devenir doux, et précis sans devenir froid. Pour moi, les deux ne s'opposent pas : les lignes sont là pour donner un endroit à la chaleur."
+    ]
+  },
+  "contact": {
+    "intro": "Pour des questions sur le travail, ou pour utiliser une image.",
+    "alineas": [
+      "C'est un endroit pour montrer un travail — pas des commandes, pas de la vente.",
+      "Si une image attire votre attention et que vous souhaitez l'utiliser, j'en discute volontiers. Rien n'est utilisé sans autorisation, et les conditions dépendent de l'usage."
+    ],
+    "lijst_titel": "Envoyez un message avec :",
+    "lijst": [
+      "la série et la photo (titre ou nom du fichier)",
+      "l'usage prévu : publication, site web, impression, exposition",
+      "où elle apparaît et pour combien de temps",
+      "s'il s'agit d'un usage commercial"
+    ],
+    "na": "Vous recevrez une réponse avec les conditions pour cette image : ce qui est permis, où, et pour combien de temps — et ce qui est convenu si l'usage est commercial.",
+    "knop": "Écrire avec ce modèle",
+    "klein": "Toutes les images sont protégées par le droit d'auteur. Les copier, les modifier ou les diffuser sans autorisation écrite n'est pas permis.",
+    "mail_onderwerp": "Utilisation d'une photo",
+    "mail_bericht": "Bonjour,\n\nJe souhaite utiliser une photo.\n\nSérie et photo :\nUsage :\nOù :\nDurée :\nCommercial : oui/non\n\nBien à vous,\n"
+  },
+  "voet_klein": "Toutes les images sont protégées par le droit d'auteur — utilisation uniquement avec autorisation.",
+  "lichtbak": {
+    "sluiten": "Fermer",
+    "vorige": "Photo précédente",
+    "volgende": "Photo suivante",
+    "gebruik": "Demander l'utilisation",
+    "onderwerp": "Utilisation d'une photo",
+    "bericht": "Bonjour,\n\nJe souhaite utiliser cette photo :\n\n{alt}\nSérie : {reeks}\n\nUsage :\nOù :\nDurée :\nCommercial : oui/non\n\nBien à vous,"
+  },
+  "albums": {
+    "lijnen": {
+      "titel": "Lignes vers l'extérieur",
+      "intro": "La ville comme construction. Façades, quais et lamelles qui poussent le regard vers un point — et laissent ce point juste hors du cadre. Parfois il ne reste qu'un horizon.",
+      "beschrijvingen": {
+        "IMG_8428.jpg": "Quai vide dans la gare de Milan, une ligne jaune vers l'horizon",
+        "Londen_2022_ (39 van 85).jpg": "Rue étroite avec des escaliers de secours, lumière chaude entre de hautes façades",
+        "IMG_8440.jpg": "Façade avec l'enseigne Gucci au-dessus des toits de Milan",
+        "IMG_8511.jpg": "Vitrine de l'Apple Store dans une rue milanaise",
+        "IMG_9116-2.jpg": "Regard levé le long de façades de verre vers une bande de ciel",
+        "Valenicia_2024_ (10 van 37).jpg": "Rangée de lamelles bleues sur un bâtiment de Valence",
+        "Valenicia_2024_ (18 van 37).jpg": "Façade géométrique blanche aux ombres nettes",
+        "Londen_2022_ (38 van 85).jpg": "Skyline de Londres avec la Tour et la City, teintée de vert",
+        "IMG_20230804_154726_157-2.jpg": "Voûtes et tuyaux d'orgue d'une cathédrale, vus d'en dessous",
+        "Valenicia_2024_ (22 van 37).jpg": "Plage avec filets de volley et poteaux, jaune et vert"
+      }
+    },
+    "licht": {
+      "titel": "Lumière qui s'attarde",
+      "intro": "La lumière n'est pas ici un décor mais le sujet : vitrines, néons, une station de métro qui s'éclaire elle-même. Parfois ce n'est plus que la dernière lumière au-dessus de la ville, ou deux bols qui recueillent la lumière de la fenêtre.",
+      "beschrijvingen": {
+        "20230728_175431-2.jpg": "Galerie couverte avec lampes suspendues et enseignes",
+        "IMG_8452.jpg": "Trace de lumière dorée dessinant une boucle dans le noir",
+        "IMG_8621.jpg": "Lettres découpées GUESS, éclairées dans l'obscurité",
+        "Londen_2022_ (2 van 85).jpg": "Façade d'un bâtiment moderne éclairée en bleu",
+        "Londen_2022_ (68 van 85).jpg": "Quai de métro au néon avec une rame qui arrive",
+        "Londen_2022_ (74 van 85).jpg": "Rue nocturne avec voitures et lumière filée",
+        "Parijs-38.jpg": "Rue parisienne de nuit, lumière rouge sur asphalte mouillé",
+        "Londen_2022_ (65 van 85).jpg": "Deux bols dans une lumière de fenêtre intense, de près",
+        "IMG_9086-3.jpg": "Vitrail dans une église sombre",
+        "20230818_231851.jpg": "Silhouette dans une lumière bleue sur une piste de danse"
+      }
+    },
+    "stilstand": {
+      "titel": "Immobilité",
+      "intro": "Un week-end sur le Nürburgring. Parmi les machines, je cherche le moment où le mouvement s'arrête — la tribune, les pneus, la moto qui attend.",
+      "beschrijvingen": {
+        "Nurburg_-5224.jpg": "Tribune vide du Nürburgring sous un ciel lourd",
+        "Nurburg_-5248.jpg": "Halle sombre avec une grue, à contre-jour",
+        "Nurburg_-5300.jpg": "Rétroviseurs et guidon d'une moto, en noir et blanc",
+        "Nurburg_-5599-3.jpg": "Moto tombée sur le circuit",
+        "Nurburg_-5735.jpg": "Pile de vieux pneus avec de la peinture rouge",
+        "Graduation_6L (6 van 20).jpg": "Moto rouge garée contre un mur sombre"
+      }
+    }
+  },
+  "bio_kort": "Photographe documentaire. Je photographie ce qui est déjà là — et je décide de ce qui reste : ligne, lumière, immobilité.",
+  "sprong": "Aller au contenu"
+}
