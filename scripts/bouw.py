@@ -41,12 +41,15 @@ TEKSTEN = ROOT / "teksten"
 CONFIG = ROOT / "albums.json"
 
 THUMB_MAX = 900
-VOL_MAX = 2000
+VOL_MAX = 1600
 KWALITEIT_THUMB = 80
 KWALITEIT_VOL = 82
-HERO_MAX = 2400
+HERO_MAX = 1600
 KWALITEIT_HERO = 84
 REEKS_K = 3.2
+
+VARIANT_REEKS = f"r{THUMB_MAX}-{VOL_MAX}-{KWALITEIT_THUMB}-{KWALITEIT_VOL}"
+VARIANT_HERO = f"h{HERO_MAX}-{KWALITEIT_HERO}"
 
 TAAL_LABEL = {"nl": "Taal", "en": "Language", "fr": "Langue"}
 NAV_LABEL = {
@@ -70,9 +73,15 @@ def slug(naam: str) -> str:
     return s[:64] or "foto"
 
 
-def cache_stempel(pad: Path) -> str:
+def cache_stempel(pad: Path, variant: str = "") -> str:
+    """Vingerafdruk van bron + verwerkingsinstellingen.
+
+    Zo krijgt een foto een nieuwe naam wanneer de bron verandert, maar ook
+    wanneer de resolutie of kwaliteit verandert — anders blijven bezoekers de
+    oude versie uit hun cache zien.
+    """
     stat = pad.stat()
-    ruw = f"{stat.st_mtime_ns}:{stat.st_size}".encode()
+    ruw = f"{stat.st_mtime_ns}:{stat.st_size}:{variant}".encode()
     return hashlib.sha1(ruw).hexdigest()[:8]
 
 
@@ -172,7 +181,7 @@ def verwerk_album(album: dict, force: bool) -> list[dict]:
         else:
             gebruikt[basis] = 1
 
-        naam = f"{basis}-{cache_stempel(bron)}"
+        naam = f"{basis}-{cache_stempel(bron, VARIANT_REEKS)}"
         thumb_pad = uit_map / "t" / f"{naam}.webp"
         vol_pad = uit_map / "v" / f"{naam}.webp"
         verwacht.add(f"{naam}.webp")
@@ -221,7 +230,7 @@ def verwerk_hero(hero: dict, albums: dict[str, dict]) -> dict:
     if not bron.is_file():
         sys.exit(f"Hero-foto niet gevonden: {bron}")
 
-    uit = BEELDEN / f"hero-{cache_stempel(bron)}.webp"
+    uit = BEELDEN / f"hero-{cache_stempel(bron, VARIANT_HERO)}.webp"
     if not uit.exists():
         bewaar_webp(verklein(lees_afbeelding(bron), HERO_MAX), uit, KWALITEIT_HERO)
     for oud in BEELDEN.glob("hero*.webp"):

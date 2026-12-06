@@ -31,7 +31,7 @@ lost de standaardserver niet op.
 | `scripts/bouw.py` | Verkleint de foto's en schrijft alle pagina's |
 | `templates/` | De vier sjablonen (home, reeks, over, contact) |
 | `assets/` | Eén stylesheet en één script, zonder externe afhankelijkheden |
-| `beelden/` | Gegenereerd: miniaturen (900 px) en grote versies (2000 px) |
+| `beelden/` | Gegenereerd: miniaturen (900 px) en grote versies (1600 px) |
 | `index.html`, `lijnen.html`, … | Gegenereerd — niet met de hand aanpassen |
 | `nl/`, `fr/` | Gegenereerde pagina's per taal |
 | `_headers`, `_redirects` | Cache-, beveiligings- en omleidingsregels |
@@ -113,7 +113,7 @@ wijziging live.
 
 - **Metadata wordt verwijderd.** De WebP-bestanden bevatten geen EXIF, dus geen
   GPS of cameragegevens online.
-- **Originelen blijven lokaal.** De grootste versie is 2000 px.
+- **Originelen blijven lokaal.** De grootste versie is 1600 px.
 - **Auteursrecht.** De voettekst zegt dat de beelden beschermd zijn; de
   contactpagina legt uit hoe iemand toestemming vraagt.
 - **Geen comments.** Bewust: dat vraagt opslag en moderatie en levert voor een
