@@ -13,10 +13,12 @@ Drie reeksen, een over-pagina, een lichtbak en geoptimaliseerde beelden.
 
 ```bash
 cd portfolio
-python3 -m http.server 8080
+python3 scripts/server.py
 ```
 
-Open <http://localhost:8080>.
+Open <http://127.0.0.1:8080>. Gebruik dit script in plaats van
+`python3 -m http.server`: de site linkt zonder `.html` (zoals `/reeks-milaan`),
+en dat lost de standaardserver niet op.
 
 ---
 
@@ -147,13 +149,13 @@ git push -u origin main
    - **Build output directory:** `/`
 4. **Save and Deploy**.
 
-Je krijgt een adres als `https://jouwproject.pages.dev`. Elke push naar `main`
+Je krijgt een adres als `https://fotoportfolio.<account>.workers.dev`. Elke push naar `main`
 publiceert automatisch opnieuw.
 
 Zet daarna in `albums.json` je adres:
 
 ```json
-"basis_url": "https://jouwproject.pages.dev"
+"basis_url": "https://fotoportfolio.dominique-dysers.workers.dev"
 ```
 
 Dan worden de voorbeeldafbeeldingen (`og:image`) absolute URL's, wat nodig is

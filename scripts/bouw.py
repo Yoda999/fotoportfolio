@@ -221,7 +221,7 @@ def figuur(foto: dict) -> str:
 def reeks_kaart(album: dict, fotos: list[dict]) -> str:
     omslag = next((f for f in fotos if f["bron"] == album.get("omslag")), fotos[0])
     return (
-        f'      <a class="reeks" href="reeks-{album["slug"]}.html">\n'
+        f'      <a class="reeks" href="reeks-{album["slug"]}">\n'
         '        <figure class="reeks-beeld">\n'
         f'          <img src="{esc(omslag["thumb"])}" width="{omslag["thumb_w"]}"'
         f' height="{omslag["thumb_h"]}" alt="{esc(omslag["alt"])}"'
@@ -241,11 +241,11 @@ def reeks_nav(albums: list[dict], huidige: int) -> str:
     vorige = albums[(huidige - 1) % len(albums)]
     volgende = albums[(huidige + 1) % len(albums)]
     return (
-        f'    <a class="reeks-nav-item" href="reeks-{vorige["slug"]}.html">\n'
+        f'    <a class="reeks-nav-item" href="reeks-{vorige["slug"]}">\n'
         '      <span>Vorige reeks</span>\n'
         f'      <strong>← {esc(vorige["titel"])}</strong>\n'
         "    </a>\n"
-        f'    <a class="reeks-nav-item reeks-nav-rechts" href="reeks-{volgende["slug"]}.html">\n'
+        f'    <a class="reeks-nav-item reeks-nav-rechts" href="reeks-{volgende["slug"]}">\n'
         '      <span>Volgende reeks</span>\n'
         f'      <strong>{esc(volgende["titel"])} →</strong>\n'
         "    </a>"
@@ -348,7 +348,7 @@ def main() -> None:
         f"Klaar: {sum(len(v) for v in verwerkt.values())} foto's, "
         f"{totaal / 1_048_576:.1f} MB aan beelden."
     )
-    print("Lokaal bekijken:  python3 -m http.server 8080  →  http://localhost:8080")
+    print("Lokaal bekijken:  python3 scripts/server.py  →  http://127.0.0.1:8080")
 
 
 if __name__ == "__main__":
