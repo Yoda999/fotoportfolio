@@ -689,6 +689,9 @@ def main() -> None:
     # opruimen: pagina's en beeldmappen die niet meer bestaan
     for map_pad, namen in verwacht.items():
         for bestaand in map_pad.glob("*.html"):
+            # verificatiebestanden van zoekmachines nooit opruimen
+            if bestaand.name.startswith("google"):
+                continue
             if bestaand.name not in namen:
                 bestaand.unlink()
                 print(f"  · verwijderd: {bestaand.relative_to(ROOT)}")
