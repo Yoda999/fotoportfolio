@@ -375,6 +375,35 @@ def paragrafen(tekst: str, aantal: int = 6) -> str:
     return "\n".join(f"{' ' * aantal}<p>{esc(alinea)}</p>" for alinea in tekst)
 
 
+def verificatie_meta(site: dict) -> str:
+    regels = []
+    google = site.get("google_verification", "")
+    bing = site.get("bing_verification", "")
+    if google:
+        regels.append(f'<meta name="google-site-verification" content="{esc(google)}">')
+    if bing:
+        regels.append(f'<meta name="msvalidate.01" content="{esc(bing)}">')
+    return "\n".join(regels)
+
+
+def alt_tekst(tekst: dict, album_slug: str, foto: dict) -> str:
+    albumtekst = tekst["albums"][album_slug]
+    eigen = albumtekst["beschrijvingen"].get(foto["bron"])
+    if eigen:
+        return eigen
+    return tekst["foto_alt"].format(
+        nummer=foto["nummer"], reeks=albumtekst["titel"]
+    )
+
+
+def jsonld_script(data: dict) -> str:
+    return (
+        '<script type="application/ld+json">'
+        + json.dumps(data, ensure_ascii=False)
+        + "</script>"
+    )
+
+
 def ui_json(site: dict, tekst: dict) -> str:
     data = {
         "email": site["email"],
@@ -439,6 +468,8 @@ def main() -> None:
             "OG_LOCALE": tekst["og_locale"],
             "UI_JSON": ui_json(site, tekst),
             "VOET_KLEIN": esc(tekst["voet_klein"]),
+            "ROBOTS_META": "index,follow,max-image-preview:large",
+            "VERIFICATIE": verificatie_meta(site),
         }
 
         # home
@@ -473,6 +504,18 @@ def main() -> None:
             KOP_OVER=esc(tekst["kop_over"]),
             BIO_KORT=esc(tekst["bio_kort"]),
             LINK_OVER=esc(tekst["link_over"]),
+            JSONLD=jsonld_script(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Person",
+                    "name": site["naam"],
+                    "jobTitle": tekst["etiket"],
+                    "description": tekst["bio_kort"],
+                    "url": absoluut(site, url(tekst, "home")),
+                    "email": f"mailto:{site['email']}",
+                    "knowsLanguage": list(teksten.keys()),
+                }
+            ),
             OVER_URL=esc(url(tekst, "over")),
             NAV=nav_html(tekst, "home"),
             TAALWISSEL=taalwissel(tekst, "home", None, teksten),
@@ -494,6 +537,17 @@ def main() -> None:
             ROL=esc(tekst["over"]["rol"]),
             BIO=paragrafen(tekst["over"]["bio"]),
             STATEMENT=paragrafen(tekst["over"]["statement"]),
+            JSONLD=jsonld_script(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "Person",
+                    "name": site["naam"],
+                    "jobTitle": tekst["over"]["rol"],
+                    "description": " ".join(tekst["over"]["bio"]),
+                    "url": absoluut(site, url(tekst, "over")),
+                    "email": f"mailto:{site['email']}",
+                }
+            ),
         )
         p = bestand(tekst, "over")
         schrijf(p, over)
@@ -525,6 +579,14 @@ def main() -> None:
             CONTACT_KNOP=esc(contact_tekst["knop"]),
             CONTACT_KLEIN=esc(contact_tekst["klein"]),
             MAILTO=esc(mailto),
+            JSONLD=jsonld_script(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "ContactPage",
+                    "name": f"{tekst['nav']['contact']} — {site['naam']}",
+                    "url": absoluut(site, url(tekst, "contact")),
+                }
+            ),
         )
         p = bestand(tekst, "contact")
         schrijf(p, contact)
@@ -535,13 +597,8 @@ def main() -> None:
             fotos = verwerkt[album["slug"]]
             albumtekst = tekst["albums"][album["slug"]]
 
-            def alt_voor(foto, albumtekst=albumtekst):
-                eigen = albumtekst["beschrijvingen"].get(foto["bron"])
-                if eigen:
-                    return eigen
-                return tekst["foto_alt"].format(
-                    nummer=foto["nummer"], reeks=albumtekst["titel"]
-                )
+            def alt_voor(foto, album=album, tekst=tekst):
+                return alt_tekst(tekst, album["slug"], foto)
 
             omslag = next(
                 (f for f in fotos if f["bron"] == album.get("omslag")), fotos[0]
@@ -563,10 +620,71 @@ def main() -> None:
                 ),
                 FIGUREN=rijen(fotos, albumtekst["titel"], alt_voor),
                 NAVIGATIE=reeks_nav(albums, teller, tekst),
+                JSONLD=jsonld_script(
+                    {
+                        "@context": "https://schema.org",
+                        "@type": "ImageGallery",
+                        "name": albumtekst["titel"],
+                        "description": albumtekst["intro"],
+                        "url": absoluut(site, url(tekst, "reeks", album["slug"])),
+                        "author": {"@type": "Person", "name": site["naam"]},
+                        "image": [
+                            {
+                                "@type": "ImageObject",
+                                "contentUrl": absoluut(site, "/" + f["vol"]),
+                                "name": alt_tekst(tekst, album["slug"], f),
+                                "creator": {"@type": "Person", "name": site["naam"]},
+                            }
+                            for f in fotos
+                        ],
+                    }
+                ),
             )
             p = bestand(tekst, "reeks", album["slug"])
             schrijf(p, pagina)
             verwacht.setdefault(p.parent, set()).add(p.name)
+
+    # sitemap en robots
+    basis = site["basis_url"].rstrip("/")
+    vandaag = date.today().isoformat()
+    regels = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+        ' xmlns:xhtml="http://www.w3.org/1999/xhtml"'
+        ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ]
+    for code, tekst in teksten.items():
+        paginas = [("home", None), ("over", None), ("contact", None)]
+        paginas += [("reeks", a["slug"]) for a in albums]
+        for pagina, slug_ in paginas:
+            loc = absoluut(site, url(tekst, pagina, slug_))
+            regels.append("  <url>")
+            regels.append(f"    <loc>{esc(loc)}</loc>")
+            regels.append(f"    <lastmod>{vandaag}</lastmod>")
+            for ander, t2 in teksten.items():
+                alt_loc = absoluut(site, url(t2, pagina, slug_))
+                regels.append(
+                    f'    <xhtml:link rel="alternate" hreflang="{ander}"'
+                    f' href="{esc(alt_loc)}"/>'
+                )
+            if pagina == "reeks":
+                for foto in verwerkt[slug_]:
+                    regels.append("    <image:image>")
+                    regels.append(
+                        f"      <image:loc>{esc(absoluut(site, '/' + foto['vol']))}</image:loc>"
+                    )
+                    regels.append(
+                        f"      <image:title>{esc(alt_tekst(tekst, slug_, foto))}</image:title>"
+                    )
+                    regels.append("    </image:image>")
+            regels.append("  </url>")
+    regels.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(regels) + "\n", encoding="utf-8")
+
+    (ROOT / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: " + basis + "/sitemap.xml\n",
+        encoding="utf-8",
+    )
 
     # opruimen: pagina's en beeldmappen die niet meer bestaan
     for map_pad, namen in verwacht.items():

@@ -3,7 +3,13 @@
     "naam": "Dominique Dysers",
     "email": "dominique.dysers@gmail.com",
     "basis_url": "https://fotoportfolio.dominique-dysers.workers.dev",
-    "talen": ["en", "nl", "fr"]
+    "talen": [
+      "en",
+      "nl",
+      "fr"
+    ],
+    "google_verification": "",
+    "bing_verification": ""
   },
   "hero": {
     "album": "lijnen",

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fotoportfolio.dominique-dysers.workers.dev/sitemap.xml
