@@ -375,6 +375,20 @@ def paragrafen(tekst: str, aantal: int = 6) -> str:
     return "\n".join(f"{' ' * aantal}<p>{esc(alinea)}</p>" for alinea in tekst)
 
 
+def analytics(site: dict) -> str:
+    """Cloudflare Web Analytics: geen cookies, geen vingerafdruk.
+
+    De snippet verschijnt pas zodra er een token in albums.json staat.
+    """
+    token = str(site.get("cf_analytics_token", "")).strip()
+    if not token:
+        return ""
+    return (
+        '<script defer src="https://static.cloudflareinsights.com/beacon.min.js"'
+        f" data-cf-beacon='{{\"token\": \"{esc(token)}\"}}'></script>"
+    )
+
+
 def verificatie_meta(site: dict) -> str:
     regels = []
     google = site.get("google_verification", "")
@@ -469,6 +483,7 @@ def main() -> None:
             "UI_JSON": ui_json(site, tekst),
             "VOET_KLEIN": esc(tekst["voet_klein"]),
             "ROBOTS_META": "index,follow,max-image-preview:large",
+            "ANALYTICS": analytics(site),
             "VERIFICATIE": verificatie_meta(site),
         }
 

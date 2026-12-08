@@ -94,6 +94,15 @@ De alt-tekst van de opener staat per taal in `teksten/*.json` onder `hero_alt`.
 Maak `teksten/de.json`, voeg `"de"` toe aan `talen` in `albums.json`, en zet in
 `bouw.py` de `TAAL_LABEL`/`NAV_LABEL`-vermeldingen aan. De rest volgt.
 
+## Bezoek meten
+
+Cloudflare Web Analytics is voorbereid: zet een token in `albums.json` onder
+`cf_analytics_token` en de snippet verschijnt op elke pagina. Zonder token
+gebeurt er niets.
+
+Het is cookieloos en volgt geen individuen, dus er is geen cookiebanner nodig.
+Het enige dat de pagina dan laadt is één script van `static.cloudflareinsights.com`.
+
 ---
 
 ## Publiceren
