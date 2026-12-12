@@ -83,7 +83,7 @@
         "Valenicia_2024_ (10 van 37).jpg": "A row of blue louvres on a building in Valencia",
         "Valenicia_2024_ (18 van 37).jpg": "White geometric facade with sharp shadow lines",
         "Londen_2022_ (38 van 85).jpg": "London skyline with the Tower and the City, washed in green",
-        "IMG_20230804_154726_157-2.jpg": "Vaults and organ pipes of a cathedral, seen from below",
+        "IMG_20230804_154726_157-2.jpg": "Vaults of the Sagrada Família, seen from below",
         "Valenicia_2024_ (22 van 37).jpg": "Beach with volleyball nets and poles, yellow and green"
       }
     },
@@ -113,6 +113,33 @@
         "Nurburg_-5599-3.jpg": "Motorcycle that has fallen on the track",
         "Nurburg_-5735.jpg": "Stack of old tyres with red paint",
         "Graduation_6L (6 van 20).jpg": "Red motorcycle parked against a dark wall"
+      }
+    },
+    "vitrine": {
+      "titel": "Vitrine",
+      "intro": "What is kept sits behind glass: a skeleton, a skull, a crown, two butterflies in a trunk. I photograph the vitrine as a system — the object taken out of use yet made to remain.",
+      "beschrijvingen": {
+        "IMG_9656.JPG": "Whale skeleton hanging from a museum ceiling",
+        "IMG_9635.JPG": "Gilded imperial carriage with wooden wheels",
+        "IMG_9632.JPG": "Open herbarium with dried plants",
+        "IMG_9633.JPG": "Skull in a glass case",
+        "IMG_9704.JPG": "Crown jewels on blue velvet",
+        "IMG_9640.JPG": "Crystals on a black plinth",
+        "Londen_2022_ (21 van 85).jpg": "Butterflies in an open trunk with a monogram",
+        "IMG_6004.JPG": "Tower of macarons behind glass"
+      }
+    },
+    "zout": {
+      "titel": "Salt",
+      "intro": "The salt pans of Villevielle: pink water, white mountains, a horizon that does nothing but divide. A landscape that behaves like an abstraction — and is therefore as much about looking as about salt.",
+      "beschrijvingen": {
+        "IMG_9381.JPG": "Pink salt pan with a white edge",
+        "IMG_9435.JPG": "Pink water before two white salt heaps",
+        "IMG_9411.JPG": "White salt heap with walkers on its flank",
+        "IMG_9436.JPG": "Machine on the salt flat against an empty sky",
+        "IMG_9393.JPG": "Salt flat with birds and cracked earth",
+        "IMG_9446.JPG": "Wooden posts in still water, crusted with salt",
+        "IMG_9465.JPG": "White salt crust along pink water"
       }
     }
   },

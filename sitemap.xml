@@ -2,28 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/"/>
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/about</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/about"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/over"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/a-propos"/>
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/contact</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/contact"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/contact"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/contact"/>
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/lijnen</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/lijnen"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/lijnen"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/lijnen"/>
@@ -48,6 +48,10 @@
       <image:title>Looking up along glass facades to a strip of sky</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/img-9626-9f2dcb5b.webp</image:loc>
+      <image:title>Photograph 6 from the series Lines Outward</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/valenicia-2024-10-van-37-46acdcc0.webp</image:loc>
       <image:title>A row of blue louvres on a building in Valencia</image:title>
     </image:image>
@@ -56,12 +60,16 @@
       <image:title>White geometric facade with sharp shadow lines</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/img-9630-70480620.webp</image:loc>
+      <image:title>Photograph 9 from the series Lines Outward</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/londen-2022-38-van-85-7c3ee8cf.webp</image:loc>
       <image:title>London skyline with the Tower and the City, washed in green</image:title>
     </image:image>
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/img-20230804-154726-157-2-4d6c9558.webp</image:loc>
-      <image:title>Vaults and organ pipes of a cathedral, seen from below</image:title>
+      <image:title>Vaults of the Sagrada Família, seen from below</image:title>
     </image:image>
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/valenicia-2024-22-van-37-ef22d19e.webp</image:loc>
@@ -70,7 +78,7 @@
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/licht</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/licht"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/licht"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/licht"/>
@@ -81,6 +89,10 @@
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/img-8452-f7e23897.webp</image:loc>
       <image:title>Golden trail of light looping through the dark</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/20230728-144624-3-1c503ece.webp</image:loc>
+      <image:title>Photograph 3 from the series Light That Lingers</image:title>
     </image:image>
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/img-8621-8f4d6a44.webp</image:loc>
@@ -107,6 +119,10 @@
       <image:title>Two bowls in bright window light, close up</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/20230728-152503-2-ddfa0099.webp</image:loc>
+      <image:title>Photograph 10 from the series Light That Lingers</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/img-9086-3-0723a335.webp</image:loc>
       <image:title>Stained-glass window in a dark church</image:title>
     </image:image>
@@ -117,7 +133,7 @@
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/stilstand</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/stilstand"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/stilstand"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/stilstand"/>
@@ -147,29 +163,103 @@
     </image:image>
   </url>
   <url>
+    <loc>https://fotoportfolio.dominique-dysers.workers.dev/vitrine</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/vitrine"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/vitrine"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/vitrine"/>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9656-b9359eb9.webp</image:loc>
+      <image:title>Whale skeleton hanging from a museum ceiling</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9635-eb345974.webp</image:loc>
+      <image:title>Gilded imperial carriage with wooden wheels</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9632-9c50d6c0.webp</image:loc>
+      <image:title>Open herbarium with dried plants</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9633-18e5024f.webp</image:loc>
+      <image:title>Skull in a glass case</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9704-2a2c62fe.webp</image:loc>
+      <image:title>Crown jewels on blue velvet</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9640-3c67017b.webp</image:loc>
+      <image:title>Crystals on a black plinth</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/londen-2022-21-van-85-4e047228.webp</image:loc>
+      <image:title>Butterflies in an open trunk with a monogram</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-6004-b1a7bf2b.webp</image:loc>
+      <image:title>Tower of macarons behind glass</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://fotoportfolio.dominique-dysers.workers.dev/zout</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/zout"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/zout"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/zout"/>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9381-5c72c1ca.webp</image:loc>
+      <image:title>Pink salt pan with a white edge</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9435-2d34602c.webp</image:loc>
+      <image:title>Pink water before two white salt heaps</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9411-5e44114d.webp</image:loc>
+      <image:title>White salt heap with walkers on its flank</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9436-6833deee.webp</image:loc>
+      <image:title>Machine on the salt flat against an empty sky</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9393-f9a66fdd.webp</image:loc>
+      <image:title>Salt flat with birds and cracked earth</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9446-c6922ee9.webp</image:loc>
+      <image:title>Wooden posts in still water, crusted with salt</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9465-57e427a1.webp</image:loc>
+      <image:title>White salt crust along pink water</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/nl/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/"/>
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/nl/over</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/about"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/over"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/a-propos"/>
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/nl/contact</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/contact"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/contact"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/contact"/>
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/nl/lijnen</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/lijnen"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/lijnen"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/lijnen"/>
@@ -194,6 +284,10 @@
       <image:title>Blik omhoog langs glazen gevels naar een strook lucht</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/img-9626-9f2dcb5b.webp</image:loc>
+      <image:title>Foto 6 uit de reeks Lijnen naar buiten</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/valenicia-2024-10-van-37-46acdcc0.webp</image:loc>
       <image:title>Rij blauwe lamellen van een gebouw in Valencia</image:title>
     </image:image>
@@ -202,12 +296,16 @@
       <image:title>Witte geometrische gevel met scherpe schaduwlijnen</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/img-9630-70480620.webp</image:loc>
+      <image:title>Foto 9 uit de reeks Lijnen naar buiten</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/londen-2022-38-van-85-7c3ee8cf.webp</image:loc>
       <image:title>Skyline van Londen met de Tower en de City, groen uitgeslagen</image:title>
     </image:image>
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/img-20230804-154726-157-2-4d6c9558.webp</image:loc>
-      <image:title>Gewelven en orgelpijpen van een kathedraal, van onderen gezien</image:title>
+      <image:title>Gewelven van de Sagrada Família, van onderen gezien</image:title>
     </image:image>
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/valenicia-2024-22-van-37-ef22d19e.webp</image:loc>
@@ -216,7 +314,7 @@
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/nl/licht</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/licht"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/licht"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/licht"/>
@@ -227,6 +325,10 @@
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/img-8452-f7e23897.webp</image:loc>
       <image:title>Gouden lichtspoor dat in het donker een lus trekt</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/20230728-144624-3-1c503ece.webp</image:loc>
+      <image:title>Foto 3 uit de reeks Licht dat blijft hangen</image:title>
     </image:image>
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/img-8621-8f4d6a44.webp</image:loc>
@@ -253,6 +355,10 @@
       <image:title>Twee kommen in fel vensterlicht, van dichtbij</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/20230728-152503-2-ddfa0099.webp</image:loc>
+      <image:title>Foto 10 uit de reeks Licht dat blijft hangen</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/img-9086-3-0723a335.webp</image:loc>
       <image:title>Gebrandschilderd raam in een donkere kerk</image:title>
     </image:image>
@@ -263,7 +369,7 @@
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/nl/stilstand</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/stilstand"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/stilstand"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/stilstand"/>
@@ -293,29 +399,103 @@
     </image:image>
   </url>
   <url>
+    <loc>https://fotoportfolio.dominique-dysers.workers.dev/nl/vitrine</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/vitrine"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/vitrine"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/vitrine"/>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9656-b9359eb9.webp</image:loc>
+      <image:title>Walvisgeraamte aan het plafond van een museumzaal</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9635-eb345974.webp</image:loc>
+      <image:title>Vergulde keizerskoets met houten wielen</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9632-9c50d6c0.webp</image:loc>
+      <image:title>Opengeslagen herbarium met gedroogde planten</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9633-18e5024f.webp</image:loc>
+      <image:title>Schedel in een glazen vitrine</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9704-2a2c62fe.webp</image:loc>
+      <image:title>Kroonjuwelen op blauw fluweel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9640-3c67017b.webp</image:loc>
+      <image:title>Kristallen op een zwarte sokkel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/londen-2022-21-van-85-4e047228.webp</image:loc>
+      <image:title>Vlinders in een open koffer met monogram</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-6004-b1a7bf2b.webp</image:loc>
+      <image:title>Toren van macarons achter glas</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://fotoportfolio.dominique-dysers.workers.dev/nl/zout</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/zout"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/zout"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/zout"/>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9381-5c72c1ca.webp</image:loc>
+      <image:title>Roze zoutpan met een witte rand</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9435-2d34602c.webp</image:loc>
+      <image:title>Roze water voor twee witte zoutbergen</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9411-5e44114d.webp</image:loc>
+      <image:title>Witte zoutberg met wandelaars op de flank</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9436-6833deee.webp</image:loc>
+      <image:title>Machine op de zoutvlakte, tegen een lege hemel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9393-f9a66fdd.webp</image:loc>
+      <image:title>Zoutvlakte met vogels en droogtescheuren</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9446-c6922ee9.webp</image:loc>
+      <image:title>Houten palen in stil water, met zoutkorst</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9465-57e427a1.webp</image:loc>
+      <image:title>Witte zoutkorst langs roze water</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/fr/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/"/>
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/fr/a-propos</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/about"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/over"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/a-propos"/>
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/fr/contact</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/contact"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/contact"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/contact"/>
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/fr/lijnen</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/lijnen"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/lijnen"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/lijnen"/>
@@ -340,6 +520,10 @@
       <image:title>Regard levé le long de façades de verre vers une bande de ciel</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/img-9626-9f2dcb5b.webp</image:loc>
+      <image:title>Photographie 6 de la série Lignes vers l&#x27;extérieur</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/valenicia-2024-10-van-37-46acdcc0.webp</image:loc>
       <image:title>Rangée de lamelles bleues sur un bâtiment de Valence</image:title>
     </image:image>
@@ -348,12 +532,16 @@
       <image:title>Façade géométrique blanche aux ombres nettes</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/img-9630-70480620.webp</image:loc>
+      <image:title>Photographie 9 de la série Lignes vers l&#x27;extérieur</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/londen-2022-38-van-85-7c3ee8cf.webp</image:loc>
       <image:title>Skyline de Londres avec la Tour et la City, teintée de vert</image:title>
     </image:image>
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/img-20230804-154726-157-2-4d6c9558.webp</image:loc>
-      <image:title>Voûtes et tuyaux d&#x27;orgue d&#x27;une cathédrale, vus d&#x27;en dessous</image:title>
+      <image:title>Voûtes de la Sagrada Família, vues d&#x27;en dessous</image:title>
     </image:image>
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/lijnen/v/valenicia-2024-22-van-37-ef22d19e.webp</image:loc>
@@ -362,7 +550,7 @@
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/fr/licht</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/licht"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/licht"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/licht"/>
@@ -373,6 +561,10 @@
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/img-8452-f7e23897.webp</image:loc>
       <image:title>Trace de lumière dorée dessinant une boucle dans le noir</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/20230728-144624-3-1c503ece.webp</image:loc>
+      <image:title>Photographie 3 de la série Lumière qui s&#x27;attarde</image:title>
     </image:image>
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/img-8621-8f4d6a44.webp</image:loc>
@@ -399,6 +591,10 @@
       <image:title>Deux bols dans une lumière de fenêtre intense, de près</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/20230728-152503-2-ddfa0099.webp</image:loc>
+      <image:title>Photographie 10 de la série Lumière qui s&#x27;attarde</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/licht/v/img-9086-3-0723a335.webp</image:loc>
       <image:title>Vitrail dans une église sombre</image:title>
     </image:image>
@@ -409,7 +605,7 @@
   </url>
   <url>
     <loc>https://fotoportfolio.dominique-dysers.workers.dev/fr/stilstand</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/stilstand"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/stilstand"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/stilstand"/>
@@ -436,6 +632,80 @@
     <image:image>
       <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/stilstand/v/graduation-6l-6-van-20-fa26dbb1.webp</image:loc>
       <image:title>Moto rouge garée contre un mur sombre</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://fotoportfolio.dominique-dysers.workers.dev/fr/vitrine</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/vitrine"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/vitrine"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/vitrine"/>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9656-b9359eb9.webp</image:loc>
+      <image:title>Squelette de baleine suspendu au plafond d&#x27;un musée</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9635-eb345974.webp</image:loc>
+      <image:title>Carrosse impérial doré aux roues de bois</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9632-9c50d6c0.webp</image:loc>
+      <image:title>Herbier ouvert avec des plantes séchées</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9633-18e5024f.webp</image:loc>
+      <image:title>Crâne dans une vitrine de verre</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9704-2a2c62fe.webp</image:loc>
+      <image:title>Joyaux de la couronne sur velours bleu</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-9640-3c67017b.webp</image:loc>
+      <image:title>Cristaux sur un socle noir</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/londen-2022-21-van-85-4e047228.webp</image:loc>
+      <image:title>Papillons dans une malle ouverte à monogramme</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/vitrine/v/img-6004-b1a7bf2b.webp</image:loc>
+      <image:title>Tour de macarons derrière une vitre</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://fotoportfolio.dominique-dysers.workers.dev/fr/zout</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fotoportfolio.dominique-dysers.workers.dev/zout"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://fotoportfolio.dominique-dysers.workers.dev/nl/zout"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fotoportfolio.dominique-dysers.workers.dev/fr/zout"/>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9381-5c72c1ca.webp</image:loc>
+      <image:title>Marais salant rose bordé de blanc</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9435-2d34602c.webp</image:loc>
+      <image:title>Eau rose devant deux tas de sel blancs</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9411-5e44114d.webp</image:loc>
+      <image:title>Tas de sel blanc avec des marcheurs sur le flanc</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9436-6833deee.webp</image:loc>
+      <image:title>Machine sur le marais salant, ciel vide</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9393-f9a66fdd.webp</image:loc>
+      <image:title>Étendue de sel avec des oiseaux et des fissures</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9446-c6922ee9.webp</image:loc>
+      <image:title>Pieux de bois dans l&#x27;eau calme, encroûtés de sel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fotoportfolio.dominique-dysers.workers.dev/beelden/zout/v/img-9465-57e427a1.webp</image:loc>
+      <image:title>Croûte de sel blanche le long d&#x27;une eau rose</image:title>
     </image:image>
   </url>
 </urlset>

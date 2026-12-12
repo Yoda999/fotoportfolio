@@ -83,7 +83,7 @@
         "Valenicia_2024_ (10 van 37).jpg": "Rij blauwe lamellen van een gebouw in Valencia",
         "Valenicia_2024_ (18 van 37).jpg": "Witte geometrische gevel met scherpe schaduwlijnen",
         "Londen_2022_ (38 van 85).jpg": "Skyline van Londen met de Tower en de City, groen uitgeslagen",
-        "IMG_20230804_154726_157-2.jpg": "Gewelven en orgelpijpen van een kathedraal, van onderen gezien",
+        "IMG_20230804_154726_157-2.jpg": "Gewelven van de Sagrada Família, van onderen gezien",
         "Valenicia_2024_ (22 van 37).jpg": "Strand met volleybalnetten en palen, geel en groen"
       }
     },
@@ -113,6 +113,33 @@
         "Nurburg_-5599-3.jpg": "Motorfiets die op het circuit is gevallen",
         "Nurburg_-5735.jpg": "Stapel oude banden met rode verf",
         "Graduation_6L (6 van 20).jpg": "Rode motorfiets geparkeerd tegen een donkere muur"
+      }
+    },
+    "vitrine": {
+      "titel": "Vitrine",
+      "intro": "Wat bewaard wordt, staat achter glas: een geraamte, een schedel, een kroon, twee vlinders in een koffer. Ik fotografeer de vitrine als systeem — het ding dat uit zijn gebruik is gehaald en toch moet blijven.",
+      "beschrijvingen": {
+        "IMG_9656.JPG": "Walvisgeraamte aan het plafond van een museumzaal",
+        "IMG_9635.JPG": "Vergulde keizerskoets met houten wielen",
+        "IMG_9632.JPG": "Opengeslagen herbarium met gedroogde planten",
+        "IMG_9633.JPG": "Schedel in een glazen vitrine",
+        "IMG_9704.JPG": "Kroonjuwelen op blauw fluweel",
+        "IMG_9640.JPG": "Kristallen op een zwarte sokkel",
+        "Londen_2022_ (21 van 85).jpg": "Vlinders in een open koffer met monogram",
+        "IMG_6004.JPG": "Toren van macarons achter glas"
+      }
+    },
+    "zout": {
+      "titel": "Zout",
+      "intro": "De zoutpannen van Villevielle: roze water, witte bergen, een horizon die niets anders doet dan verdelen. Een landschap dat zich als een abstractie gedraagt — en daarmee net zo goed over kijken gaat als over zout.",
+      "beschrijvingen": {
+        "IMG_9381.JPG": "Roze zoutpan met een witte rand",
+        "IMG_9435.JPG": "Roze water voor twee witte zoutbergen",
+        "IMG_9411.JPG": "Witte zoutberg met wandelaars op de flank",
+        "IMG_9436.JPG": "Machine op de zoutvlakte, tegen een lege hemel",
+        "IMG_9393.JPG": "Zoutvlakte met vogels en droogtescheuren",
+        "IMG_9446.JPG": "Houten palen in stil water, met zoutkorst",
+        "IMG_9465.JPG": "Witte zoutkorst langs roze water"
       }
     }
   },

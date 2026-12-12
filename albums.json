@@ -28,8 +28,10 @@
         "IMG_8440.jpg",
         "IMG_8511.jpg",
         "IMG_9116-2.jpg",
+        "IMG_9626.JPG",
         "Valenicia_2024_ (10 van 37).jpg",
         "Valenicia_2024_ (18 van 37).jpg",
+        "IMG_9630.JPG",
         "Londen_2022_ (38 van 85).jpg",
         "IMG_20230804_154726_157-2.jpg",
         "Valenicia_2024_ (22 van 37).jpg"
@@ -43,12 +45,14 @@
       "selectie": [
         "20230728_175431-2.jpg",
         "IMG_8452.jpg",
+        "20230728_144624-3.jpg",
         "IMG_8621.jpg",
         "Londen_2022_ (2 van 85).jpg",
         "Londen_2022_ (68 van 85).jpg",
         "Londen_2022_ (74 van 85).jpg",
         "Parijs-38.jpg",
         "Londen_2022_ (65 van 85).jpg",
+        "20230728_152503-2.jpg",
         "IMG_9086-3.jpg",
         "20230818_231851.jpg"
       ]
@@ -65,6 +69,37 @@
         "Nurburg_-5599-3.jpg",
         "Nurburg_-5735.jpg",
         "Graduation_6L (6 van 20).jpg"
+      ]
+    },
+    {
+      "slug": "vitrine",
+      "jaar": "2019–2025",
+      "bron": "/home/yoda/Documenten/Fotos/Portfolio",
+      "omslag": "IMG_9633.JPG",
+      "selectie": [
+        "IMG_9656.JPG",
+        "IMG_9635.JPG",
+        "IMG_9632.JPG",
+        "IMG_9633.JPG",
+        "IMG_9704.JPG",
+        "IMG_9640.JPG",
+        "Londen_2022_ (21 van 85).jpg",
+        "IMG_6004.JPG"
+      ]
+    },
+    {
+      "slug": "zout",
+      "jaar": "2024",
+      "bron": "/home/yoda/Documenten/Fotos/Portfolio",
+      "omslag": "IMG_9435.JPG",
+      "selectie": [
+        "IMG_9381.JPG",
+        "IMG_9435.JPG",
+        "IMG_9411.JPG",
+        "IMG_9436.JPG",
+        "IMG_9393.JPG",
+        "IMG_9446.JPG",
+        "IMG_9465.JPG"
       ]
     }
   ]

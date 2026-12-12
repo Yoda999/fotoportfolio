@@ -83,7 +83,7 @@
         "Valenicia_2024_ (10 van 37).jpg": "Rangée de lamelles bleues sur un bâtiment de Valence",
         "Valenicia_2024_ (18 van 37).jpg": "Façade géométrique blanche aux ombres nettes",
         "Londen_2022_ (38 van 85).jpg": "Skyline de Londres avec la Tour et la City, teintée de vert",
-        "IMG_20230804_154726_157-2.jpg": "Voûtes et tuyaux d'orgue d'une cathédrale, vus d'en dessous",
+        "IMG_20230804_154726_157-2.jpg": "Voûtes de la Sagrada Família, vues d'en dessous",
         "Valenicia_2024_ (22 van 37).jpg": "Plage avec filets de volley et poteaux, jaune et vert"
       }
     },
@@ -113,6 +113,33 @@
         "Nurburg_-5599-3.jpg": "Moto tombée sur le circuit",
         "Nurburg_-5735.jpg": "Pile de vieux pneus avec de la peinture rouge",
         "Graduation_6L (6 van 20).jpg": "Moto rouge garée contre un mur sombre"
+      }
+    },
+    "vitrine": {
+      "titel": "Vitrine",
+      "intro": "Ce qui est conservé se tient derrière une vitre : un squelette, un crâne, une couronne, deux papillons dans une malle. Je photographie la vitrine comme système — l'objet sorti de son usage et pourtant tenu de rester.",
+      "beschrijvingen": {
+        "IMG_9656.JPG": "Squelette de baleine suspendu au plafond d'un musée",
+        "IMG_9635.JPG": "Carrosse impérial doré aux roues de bois",
+        "IMG_9632.JPG": "Herbier ouvert avec des plantes séchées",
+        "IMG_9633.JPG": "Crâne dans une vitrine de verre",
+        "IMG_9704.JPG": "Joyaux de la couronne sur velours bleu",
+        "IMG_9640.JPG": "Cristaux sur un socle noir",
+        "Londen_2022_ (21 van 85).jpg": "Papillons dans une malle ouverte à monogramme",
+        "IMG_6004.JPG": "Tour de macarons derrière une vitre"
+      }
+    },
+    "zout": {
+      "titel": "Sel",
+      "intro": "Les marais salants de Villevielle : eau rose, montagnes blanches, un horizon qui ne fait que diviser. Un paysage qui se comporte comme une abstraction — et parle donc autant du regard que du sel.",
+      "beschrijvingen": {
+        "IMG_9381.JPG": "Marais salant rose bordé de blanc",
+        "IMG_9435.JPG": "Eau rose devant deux tas de sel blancs",
+        "IMG_9411.JPG": "Tas de sel blanc avec des marcheurs sur le flanc",
+        "IMG_9436.JPG": "Machine sur le marais salant, ciel vide",
+        "IMG_9393.JPG": "Étendue de sel avec des oiseaux et des fissures",
+        "IMG_9446.JPG": "Pieux de bois dans l'eau calme, encroûtés de sel",
+        "IMG_9465.JPG": "Croûte de sel blanche le long d'une eau rose"
       }
     }
   },
