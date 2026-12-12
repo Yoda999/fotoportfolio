@@ -134,7 +134,15 @@ def foto_bestanden(album: dict) -> list[Path]:
 # --- adressen --------------------------------------------------------------
 
 
+def reeks_slug(tekst: dict, slug_: str) -> str:
+    """De slug mag per taal verschillen (zout / salt / sel)."""
+    album = tekst.get("albums", {}).get(slug_, {})
+    return album.get("slug") or slug_
+
+
 def url(tekst: dict, pagina: str, slug_: str | None = None) -> str:
+    if pagina == "reeks" and slug_ is not None:
+        slug_ = reeks_slug(tekst, slug_)
     prefix = tekst["prefix"]
     if pagina == "home":
         return f"{prefix}/" if prefix else "/"
@@ -145,6 +153,8 @@ def url(tekst: dict, pagina: str, slug_: str | None = None) -> str:
 
 
 def bestand(tekst: dict, pagina: str, slug_: str | None = None) -> Path:
+    if pagina == "reeks" and slug_ is not None:
+        slug_ = reeks_slug(tekst, slug_)
     map_ = ROOT / tekst["prefix"].strip("/")
     if pagina == "home":
         return map_ / "index.html"
