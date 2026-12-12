@@ -117,15 +117,12 @@
     },
     "zout": {
       "titel": "Zout",
-      "intro": "De zoutpannen van Villevielle: roze water, witte bergen, een horizon die niets anders doet dan verdelen. Een landschap dat zich als een abstractie gedraagt — en daarmee net zo goed over kijken gaat als over zout.",
+      "intro": "De zoutpannen van Villevielle: roze water, witte bergen, één machine tegen de lucht. Geen verhaal over zout — alleen kleur, vlak en lijn.",
       "beschrijvingen": {
-        "IMG_9381.JPG": "Roze zoutpan met een witte rand",
-        "IMG_9435.JPG": "Roze water voor twee witte zoutbergen",
-        "IMG_9411.JPG": "Witte zoutberg met wandelaars op de flank",
         "IMG_9436.JPG": "Machine op de zoutvlakte, tegen een lege hemel",
-        "IMG_9393.JPG": "Zoutvlakte met vogels en droogtescheuren",
-        "IMG_9446.JPG": "Houten palen in stil water, met zoutkorst",
-        "IMG_9465.JPG": "Witte zoutkorst langs roze water"
+        "IMG_9435_crop.jpg": "Roze water voor twee witte zoutbergen",
+        "IMG_9465.JPG": "Witte zoutkorst langs roze water",
+        "IMG_9446.JPG": "Houten palen in stil water, met zoutkorst"
       },
       "slug": "zout"
     }

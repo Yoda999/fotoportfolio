@@ -75,15 +75,12 @@
       "slug": "zout",
       "jaar": "2024",
       "bron": "/home/yoda/Documenten/Fotos/Portfolio",
-      "omslag": "IMG_9435.JPG",
+      "omslag": "IMG_9435_crop.jpg",
       "selectie": [
-        "IMG_9381.JPG",
-        "IMG_9435.JPG",
-        "IMG_9411.JPG",
         "IMG_9436.JPG",
-        "IMG_9393.JPG",
-        "IMG_9446.JPG",
-        "IMG_9465.JPG"
+        "IMG_9435_crop.jpg",
+        "IMG_9465.JPG",
+        "IMG_9446.JPG"
       ]
     }
   ]

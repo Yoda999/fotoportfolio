@@ -117,15 +117,12 @@
     },
     "zout": {
       "titel": "Sel",
-      "intro": "Les marais salants de Villevielle : eau rose, montagnes blanches, un horizon qui ne fait que diviser. Un paysage qui se comporte comme une abstraction — et parle donc autant du regard que du sel.",
+      "intro": "Les marais salants de Villevielle : eau rose, montagnes blanches, une machine contre le ciel. Pas d'histoire de sel — seulement couleur, plan et ligne.",
       "beschrijvingen": {
-        "IMG_9381.JPG": "Marais salant rose bordé de blanc",
-        "IMG_9435.JPG": "Eau rose devant deux tas de sel blancs",
-        "IMG_9411.JPG": "Tas de sel blanc avec des marcheurs sur le flanc",
         "IMG_9436.JPG": "Machine sur le marais salant, ciel vide",
-        "IMG_9393.JPG": "Étendue de sel avec des oiseaux et des fissures",
-        "IMG_9446.JPG": "Pieux de bois dans l'eau calme, encroûtés de sel",
-        "IMG_9465.JPG": "Croûte de sel blanche le long d'une eau rose"
+        "IMG_9435_crop.jpg": "Eau rose devant deux tas de sel blancs",
+        "IMG_9465.JPG": "Croûte de sel blanche le long d'une eau rose",
+        "IMG_9446.JPG": "Pieux de bois dans l'eau calme, encroûtés de sel"
       },
       "slug": "sel"
     }

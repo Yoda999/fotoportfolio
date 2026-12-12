@@ -117,15 +117,12 @@
     },
     "zout": {
       "titel": "Salt",
-      "intro": "The salt pans of Villevielle: pink water, white mountains, a horizon that does nothing but divide. A landscape that behaves like an abstraction — and is therefore as much about looking as about salt.",
+      "intro": "The salt pans of Villevielle: pink water, white mountains, one machine against the sky. No story about salt — only colour, plane and line.",
       "beschrijvingen": {
-        "IMG_9381.JPG": "Pink salt pan with a white edge",
-        "IMG_9435.JPG": "Pink water before two white salt heaps",
-        "IMG_9411.JPG": "White salt heap with walkers on its flank",
         "IMG_9436.JPG": "Machine on the salt flat against an empty sky",
-        "IMG_9393.JPG": "Salt flat with birds and cracked earth",
-        "IMG_9446.JPG": "Wooden posts in still water, crusted with salt",
-        "IMG_9465.JPG": "White salt crust along pink water"
+        "IMG_9435_crop.jpg": "Pink water before two white salt heaps",
+        "IMG_9465.JPG": "White salt crust along pink water",
+        "IMG_9446.JPG": "Wooden posts in still water, crusted with salt"
       },
       "slug": "salt"
     }
